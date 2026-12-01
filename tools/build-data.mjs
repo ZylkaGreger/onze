@@ -351,6 +351,16 @@ const PLAYER_ALIAS = {
   'J. Rodríguez': 'James Rodríguez',
   'Morata': 'Álvaro Morata',
   'Coutinho': 'Philippe Coutinho',
+  // suffix-spelling splits: one player listed as "Jr." in one source and "Júnior"/plain in another.
+  // Left split, the 2025/26-only form ("Vini Jr.") is offered in suggestions and then rejected for
+  // every other season's squad.
+  'Vinícius Jr.': 'Vinícius Júnior',
+  'Vini Jr.': 'Vinícius Júnior',
+};
+// Nicknames fans actually type, which no rule can derive from the name. Values are typed forms;
+// each becomes a match key via keysFor ("Vini Jr" -> "vini").
+const PLAYER_NICK = {
+  'Vinícius Júnior': ['Vini Jr'],
 };
 {
   const allKeys = {}, dClubs = {};                     // display -> Set(match keys) / Set(club names)
@@ -415,6 +425,7 @@ const PLAYER_ALIAS = {
   for (const s of Object.values(seasons)) for (const cname in s) for (const p of s[cname]) {
     const f = firstOf(p.d);
     if (f && firstFreq[f].size <= 2 && !p.k.includes(f)) { p.k.push(f); nick++; }
+    for (const alias of PLAYER_NICK[p.d] || []) for (const k of keysFor(alias, '')) if (!p.k.includes(k)) { p.k.push(k); nick++; }
   }
 
   // canonicalise the hint info (position/nationality) onto the same names, keeping the richest record

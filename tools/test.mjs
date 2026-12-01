@@ -158,6 +158,21 @@ test('identity: Abde matchable by forename, namesakes separate', () => {
   assert.ok(PLAYERS['Abde Raihani'] && PLAYERS['Abde Rebbach'], 'Abde namesakes should stay separate');
 });
 
+test('identity: Vinícius Júnior is one player, typable as "Vini Jr" in every Real Madrid squad', () => {
+  // He was split over "Vinícius Júnior", "Vinícius Jr." and the 2025/26-only "Vini Jr.". Suggestions
+  // offered "Vini Jr." and the guess was then rejected for every other season (users, 2026-12-01).
+  for (const alt of ['Vinícius Jr.', 'Vini Jr.']) assert.ok(!PLAYERS[alt], `"${alt}" should have merged into "Vinícius Júnior"`);
+  const rm = idOf('Real Madrid');
+  const seasons = D.seasons.filter(s => D.rosters[s][rm]?.p.some(p => p.d === 'Vinícius Júnior'));
+  assert.ok(seasons.length >= 8, `Vinícius in only ${seasons.length} Real Madrid squads`);
+  for (const s of seasons) {
+    const entries = D.rosters[s][rm].p.filter(p => /^Vin[ií]cius J|^Vini J/.test(p.d));
+    assert.equal(entries.length, 1, `${s}: Vinícius listed ${entries.length} times`);
+    for (const typed of ['Vini Jr', 'Vini Jr.', 'Vini', 'Vinicius Jr', 'Vinícius Júnior'])
+      assert.ok(entries[0].k.includes(matchKey(typed)), `${s}: "${typed}" not accepted`);
+  }
+});
+
 test('identity: Soldado has Valencia + Real Madrid', () => {
   assert.ok(hasClubs('Roberto Soldado', 'Valencia CF', 'Real Madrid'),
     `Soldado clubs: ${clubsOf('Roberto Soldado')}`);
