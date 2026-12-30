@@ -8,3 +8,7 @@ tools/.mystery-ranking.json
 # nWave config (keep .nwave/config.json trackable)
 .nwave/*
 !.nwave/config.json
+# secrets and Cloudflare temp files never go into git
+.env*
+.dev.vars*
+.wrangler/
