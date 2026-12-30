@@ -2,7 +2,7 @@
 // Sources:
 //   ../unschlagbar/data-src/eafc.csv            -> EA FC 26  => season 2025/26 (has league info)
 //   ../unschlagbar/tools/.fifa_cache/FIFA17..23 -> seasons 2016/17 .. 2022/23 (no league info)
-// Output: ../data/squads.json
+// Output: ../data/squads.json (what the page loads) and player-info.json (for the Mystery scrapers)
 //
 // Strategy: EA FC 26 gives the canonical set of top-5-league clubs + their league.
 // Older editions carry no league, so we match their clubs to that canonical set by a
@@ -12,10 +12,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nameKeys } from '../game.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UNS = path.resolve(__dirname, '../../unschlagbar');
 const OUT = path.resolve(__dirname, '../data/squads.json');
+const INFO_OUT = path.resolve(__dirname, 'player-info.json');
 
 // Big-5 keyed by EA FC league_id — names are ambiguous (Bundesliga=DE id19 / AT id80,
 // "Serie A"=IT id31 / Ecuador id2018, "Premier League"=EN id13 / Ukraine id332).
@@ -356,6 +358,10 @@ const PLAYER_ALIAS = {
   // every other season's squad.
   'Vinícius Jr.': 'Vinícius Júnior',
   'Vini Jr.': 'Vinícius Júnior',
+  'Neymar Jr': 'Neymar',
+  'Hamed Junior Traorè': 'Hamed Traorè',
+  'Cristian Cásseres Jr.': 'Cristian Cásseres',
+  'Simão Mate Junior': 'Simão Mate',
 };
 // Nicknames fans actually type, which no rule can derive from the name. Values are typed forms;
 // each becomes a match key via keysFor ("Vini Jr" -> "vini").
@@ -473,118 +479,33 @@ for (const season of seasonList) {
   }
 }
 
-// --- "find the link" connections ---
-// Per player (by display name): the set of distinct clubs they appear in, and their fame.
-const pClubs = {};   // display -> Set(clubId)
-const pMaxO = {};    // display -> max overall (fame proxy)
-for (const season of seasonList) {
-  for (const [name, players] of Object.entries(seasons[season])) {
-    const cid = idOf[name];
-    if (rosters[season][cid] === undefined) continue;   // club-season dropped (<MIN_SQUAD)
-    for (const p of players) {
-      (pClubs[p.d] ??= new Set()).add(cid);
-      pMaxO[p.d] = Math.max(pMaxO[p.d] || 0, p.o);
-    }
-  }
+// --- write the packed file (format: see unpackSquads in game.js) ---
+const players = [], playerIx = new Map();
+const pack = (p) => {
+  const base = nameKeys(p.d), extra = p.k.filter(k => !base.includes(k)).sort();
+  const id = JSON.stringify([p.d, extra]);
+  if (!playerIx.has(id)) { playerIx.set(id, players.length); players.push(extra.length ? [p.d, ...extra] : p.d); }
+  return playerIx.get(id);
+};
+const packed = {};
+for (const s of seasonList) {
+  packed[s] = {};
+  for (const cid in rosters[s]) packed[s][cid] = [rosters[s][cid].w, ...rosters[s][cid].p.map(pack)];
 }
-// Club "fame" for link/grid difficulty — driven by CLUB recognisability, not player ratings
-// (which are absent for Wikipedia seasons). = how many seasons the club appears (establishment)
-// + a bonus for the curated big clubs. A link's weight is the MIN club-fame across its clubs, so
-// "easy" = links where EVERY club is recognisable (no Empoli sneaking in via a famous connector).
-const clubPresence = clubs.map(() => 0);
-for (const season of seasonList) for (const cid of Object.keys(rosters[season])) clubPresence[+cid]++;
-const clubFame = clubs.map((c, id) => clubPresence[id] + (FAMOUS.has(c.name) ? 30 : 0));
+fs.writeFileSync(OUT, JSON.stringify({ v: 2, seasons: seasonList, clubs: clubs.map(c => [c.name, c.league]), players, rosters: packed }));
 
-// Name-collision guard: several different players share one MONONYM display ("Gabriel" =
-// ~6 people). Such a blob "plays" 3+ clubs in a single season — impossible for one person —
-// which seeds phantom links (Milan×Arsenal×Napoli→Gabriel). We don't let a colliding mononym
-// count as a famous CONNECTOR, so it can never seed an "easy" puzzle. (Full-name well-travelled
-// players whose loan squads overlap are spared — only single-token names are suspect.) The blob
-// still exists as a deep-cut link; full disambiguation is a separate, larger fix.
-const maxSameSeasonClubs = {};
-for (const season of seasonList) {
-  const seen = {};
-  for (const cid of Object.keys(rosters[season]))
-    for (const p of rosters[season][cid].p) (seen[p.d] ??= new Set()).add(cid);
-  for (const d in seen) maxSameSeasonClubs[d] = Math.max(maxSameSeasonClubs[d] || 0, seen[d].size);
-}
-const isMononym = (d) => normalize(d).split(' ').filter(Boolean).length === 1;
-const collidingMononym = (d) => isMononym(d) && (maxSameSeasonClubs[d] || 0) >= 3;
-
-const link2 = new Map(), link3 = new Map();
-const combo = (arr) => arr.slice().sort((a, b) => a - b);
-const linkW = (ids) => Math.min(...ids.map(id => clubFame[id]));  // weakest club governs difficulty
-// connector's FIFA overall (0 if unrated) — but a colliding mononym never counts as famous.
-const ovrOf = (d) => collidingMononym(d) ? 0 : ((pInfo[d] && pInfo[d].o) || 0);
-for (const d in pClubs) {
-  const cids = [...pClubs[d]];
-  if (cids.length < 2) continue;
-  const o = ovrOf(d);
-  for (let i = 0; i < cids.length; i++) for (let j = i + 1; j < cids.length; j++) {
-    const c = combo([cids[i], cids[j]]), key = c.join('|'), w = linkW(c);
-    const e = link2.get(key);                            // track fame too (for famous-connector easy grids)
-    if (!e) link2.set(key, { c, w, fame: o });
-    else { if (w > e.w) e.w = w; if (o > e.fame) e.fame = o; }
-  }
-  if (cids.length >= 3) {
-    const cap = cids.slice(0, 6);                        // limit triple explosion for journeymen
-    for (let i = 0; i < cap.length; i++) for (let j = i + 1; j < cap.length; j++) for (let k = j + 1; k < cap.length; k++) {
-      const c = combo([cap[i], cap[j], cap[k]]), key = c.join('|'), w = linkW(c);
-      const e = link3.get(key);
-      // track BOTH the weakest-club fame (w) and the most famous connecting player (fame):
-      // easy mode needs a recognisable ANSWER, not just recognisable clubs.
-      if (!e) link3.set(key, { c, w, fame: o });
-      else { if (w > e.w) e.w = w; if (o > e.fame) e.fame = o; }
-    }
-  }
-}
-const links2 = [...link2.values()].map(o => [...o.c, o.w, o.fame]);
-const links3 = [...link3.values()].map(o => [...o.c, o.w, o.fame]);
-
-// player info (position/nationality) — only for connectors (>=2 clubs), used for link hints
+// ratings, position and nationality are for the Mystery scrapers only, so they stay out of the page
+const clubsOf = {};
+for (const s of seasonList) for (const cid in rosters[s]) for (const p of rosters[s][cid].p) (clubsOf[p.d] ??= new Set()).add(cid);
 const playerInfo = {};
-for (const d in pClubs) { if (pClubs[d].size >= 2 && pInfo[d]) playerInfo[d] = pInfo[d]; }
-
-// --- grid puzzles (Immaculate-Grid style): 3 row clubs x 3 col clubs, every cell guaranteed solvable ---
-// Two adjacencies: `adj` = any shared player (medium/hard); `adjFame` = a FAMOUS player (overall
-// >= EASY_FAME) shares both clubs — so an easy grid's every cell has a recognisable answer, not
-// just a connectable one (the same lesson as Find-the-Link easy).
-const EASY_FAME = 80;
-const adj = {}, adjFame = {};
-for (const [a, b, , fame] of links2) {
-  (adj[a] ??= new Set()).add(b); (adj[b] ??= new Set()).add(a);
-  if ((fame || 0) >= EASY_FAME) { (adjFame[a] ??= new Set()).add(b); (adjFame[b] ??= new Set()).add(a); }
-}
-const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function genGrids(pool, maxN, adjMap = adj) {
-  const ps = new Set(pool), set = new Map();
-  for (let t = 0; t < 200000 && set.size < maxN; t++) {
-    const rows = shuffle(pool.slice()).slice(0, 3);
-    if (!rows.every(x => adjMap[x])) continue;
-    const common = [...adjMap[rows[0]]].filter(x => ps.has(x) && adjMap[rows[1]].has(x) && adjMap[rows[2]].has(x) && !rows.includes(x));
-    if (common.length < 3) continue;
-    const cols = shuffle(common).slice(0, 3);
-    const key = rows.slice().sort((a, b) => a - b).join(',') + '|' + cols.slice().sort((a, b) => a - b).join(',');
-    if (!set.has(key)) set.set(key, [...rows, ...cols]);
-  }
-  return [...set.values()];
-}
-// general pool = best-connected clubs (medium/hard grids)
-const cand = clubs.map(c => c.id).filter(id => adj[id]).sort((a, b) => adj[b].size - adj[a].size).slice(0, 46);
-const grids = genGrids(cand, 300);
-// "big clubs" = genuinely recognisable sides (Easy difficulty). BIG_NAMES defined up top.
-// Easy grids use adjFame so every cell resolves to a famous player, not a deep cut.
-const bigClubs = BIG_NAMES.map(n => idOf[n]).filter(x => x != null);
-const gridsEasy = genGrids(bigClubs, 250, adjFame);
-
-fs.writeFileSync(OUT, JSON.stringify({ seasons: seasonList, clubs, rosters, links2, links3, grids, gridsEasy, bigClubs, playerInfo, meta: { ovrMin: OVR_MIN, minSquad: MIN_SQUAD, leagues: Object.values(LEAGUE_BY_ID) } }));
+for (const d in clubsOf) if (clubsOf[d].size >= 2 && pInfo[d]) playerInfo[d] = pInfo[d];
+fs.writeFileSync(INFO_OUT, JSON.stringify(playerInfo));
 
 // report
 const byLeague = {}; for (const c of clubs) byLeague[c.league] = (byLeague[c.league] || 0) + 1;
 const cells = seasonList.reduce((n, s) => n + Object.keys(rosters[s]).length, 0);
 console.log(`seasons: ${seasonList.join(', ')}`);
-console.log(`clubs: ${clubs.length} | cells: ${cells} | size: ${(fs.statSync(OUT).size / 1e6).toFixed(1)} MB`);
+console.log(`clubs: ${clubs.length} | cells: ${cells} | players: ${players.length} | size: ${(fs.statSync(OUT).size / 1e6).toFixed(1)} MB`);
 console.log('clubs per league:', byLeague);
-console.log(`link puzzles: ${links2.length} pairs, ${links3.length} triples | grids: ${grids.length} (easy: ${gridsEasy.length}, big clubs: ${bigClubs.length})`);
 const unmatched = clubs.filter(c => c.league !== 'Other' && !universe[c.league]?.has(matchClub(c.name)));
 console.log(`name-mismatch clubs (kept as-is, not season-filtered): ${unmatched.length ? unmatched.map(c => c.name).join(', ') : 'none'}`);

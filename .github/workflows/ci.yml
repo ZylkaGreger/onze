@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - run: node --test tools/test.mjs
 
   # Every morning (and on push): is onzedaily.com up and is TODAY's puzzle playable?
@@ -27,5 +27,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - run: node tools/health-check.mjs

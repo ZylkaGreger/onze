@@ -339,15 +339,23 @@ def make_clues(nat, role, by, career, bullets, nat2=None):
     return clues
 
 
+def load_squads(root):
+    """data/squads.json in the shape the scrapers use: {season: {club id: [player name, ...]}}.
+    The packed format is described at unpackSquads() in game.js."""
+    f = json.load(open(os.path.join(root, "data", "squads.json"), encoding="utf-8"))
+    names = [p if isinstance(p, str) else p[0] for p in f["players"]]
+    squads = {s: {int(c): [names[i] for i in r[1:]] for c, r in f["rosters"][s].items()} for s in f["seasons"]}
+    info = json.load(open(os.path.join(root, "tools", "player-info.json"), encoding="utf-8"))
+    return squads, [c[0] for c in f["clubs"]], info
+
+
 def main():
-    data = json.load(open(os.path.join(HERE, "..", "data", "squads.json"), encoding="utf-8"))
-    cln = {i: c["name"] for i, c in enumerate(data["clubs"])}
-    info = data["playerInfo"]
+    squads, cln, info = load_squads(os.path.join(HERE, ".."))
     clubs_of = {}
-    for s in data["seasons"]:
-        for cid, r in data["rosters"][s].items():
-            for p in r["p"]:
-                clubs_of.setdefault(p["d"], set()).add(cln[int(cid)])
+    for clubs in squads.values():
+        for cid, players in clubs.items():
+            for d in players:
+                clubs_of.setdefault(d, set()).add(cln[cid])
     ranked = sorted((d for d in info if (info[d].get("o") or 0) >= 82 and d in clubs_of),
                     key=lambda d: -info[d]["o"])
     out, used = [], 0

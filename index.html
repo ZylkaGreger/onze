@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Onze — Daily Football Wordle &amp; Career Simulator</title>
-<meta name="description" content="Onze is a free daily football (soccer) game — a Wordle for football. Name a player from 5 mystery squads, guess the hidden player from clues, or build a whole football career: pick your position, make eleven decisions, and retire with trophies, caps and a career score. New every day." />
+<title>Onze — Daily Football Wordle</title>
+<meta name="description" content="Onze is a free daily football (soccer) game — a Wordle for football. Name a player from each of five squads, or guess the mystery player from clues. New every day, no account." />
 <link rel="canonical" href="https://onzedaily.com/" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="apple-touch-icon" href="assets/onze-avatar.png" />
 <meta name="theme-color" content="#0d1117" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://onzedaily.com/" />
-<meta property="og:title" content="Onze — Daily Football Wordle &amp; Career Simulator" />
-<meta property="og:description" content="Guess the squads, guess the hidden player, or live a whole football career — eleven decisions from academy to retirement. Free, new every day." />
+<meta property="og:title" content="Onze — Daily Football Wordle" />
+<meta property="og:description" content="Name a player from each of five squads, or guess the mystery player from clues. Free, new every day." />
 <meta property="og:image" content="https://onzedaily.com/assets/onze-banner.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Onze — Daily Football Wordle &amp; Career Simulator" />
-<meta name="twitter:description" content="Guess the squads, the hidden player, or build a football career from academy to retirement. Free, new every day." />
+<meta name="twitter:title" content="Onze — Daily Football Wordle" />
+<meta name="twitter:description" content="Name a player from each of five squads, or guess the mystery player from clues. Free, new every day." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@
       "url": "https://onzedaily.com/",
       "genre": ["Puzzle", "Sports", "Trivia"],
       "gamePlatform": "Web browser",
-      "description": "A free daily football game with three modes: name a player from each of 5 mystery club squads, guess a hidden player from clues that unlock one at a time, or play a football career simulator — choose your position and make eleven decisions from the academy to retirement, ending with trophies, international caps and a career score. New every day, the same for everyone.",
+      "description": "A free daily football game with two modes: name a player from each of five club squads, or guess a mystery player from clues that unlock one at a time. New every day, the same for everyone.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
     {
@@ -42,13 +42,9 @@
         { "@type": "Question", "name": "Is there a Wordle for football?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Onze is a free daily football Wordle: one new puzzle every day, the same for everyone, with a spoiler-free result you can share." } },
         { "@type": "Question", "name": "How do you play Onze?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In Squads you are shown five mystery club-and-season line-ups; name any one player who was in each squad that season. In Mystery Player you guess a hidden footballer from clues that unlock one at a time." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "In Squads you are shown five clubs, each with a season; name any one player who was in each squad that season. In Mystery Player you guess a hidden footballer from clues that unlock one at a time." } },
         { "@type": "Question", "name": "Is Onze free?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes, Onze is completely free and needs no account or sign-up." } },
-        { "@type": "Question", "name": "Is there a football career simulator game?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Onze includes a free daily football career simulator: you start as a 16-year-old at the same club as every other player that day, choose your position, and make around eleven decisions — stay and fight for your place, go on loan, chase game time or chase prestige. Your career ends with a full year-by-year table, trophies, international caps and a career score out of 100." } },
-        { "@type": "Question", "name": "How does the Onze career mode work?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Everyone in the world starts the same player at the same club each day, so careers are comparable — but they fork completely on your choices. Events interrupt along the way: a manager who does not rate you, a cup final on a bad ankle, a first international call-up. Your rating grows on playing time, peaks around 30 and then declines. One career per day." } },
         { "@type": "Question", "name": "How often are there new puzzles?",
           "acceptedAnswer": { "@type": "Answer", "text": "A new puzzle appears every day at midnight UTC, so players around the world all get the same daily puzzle." } }
       ]
@@ -67,7 +63,7 @@
        outline the brightest non-text pixel on the page. See research-ui-benchmark.md. */
     --bg:#0d1117; --panel:#161b22; --panel2:#1C222C; --raised:#242B38; --line:#1F242E;
     --txt:#e6edf3; --dim:#8b949e; --green:#2ea043; --green-d:#196c2e;
-    --red:#6e3030; --accent:#3fb950; --gold:#d8a23a; --down:#e5734a;
+    --red:#6e3030; --accent:#3fb950; --gold:#d8a23a;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);
@@ -79,224 +75,11 @@
   h1 .logo{height:32px;width:32px;vertical-align:-6px;margin-right:4px}
   .sub{color:var(--dim);font-size:13px;margin-top:2px}
   .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0}
-  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
-    border-radius:8px;padding:9px 10px;font-size:16px;flex:0 1 auto;max-width:100%;
-    -webkit-appearance:none;appearance:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%238b949e' stroke-width='1.5' fill='none'/></svg>");
-    background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
-
-  /* ── Type scale ────────────────────────────────────────────────────────────────────────
-     The career screen had grown thirteen unrelated sizes (9, 9.5, 10, 11, 11.5, 12, 12.5, 13,
-     15, 15.5, 17, 20, 26). Six steps, and nothing below 11px — 9.5px was under the legibility
-     floor on a 375px phone. Scoped to career selectors so the other two modes are untouched. */
-  :root{
-    --t-hero:26px;   /* the one number that matters      */
-    --t-title:20px;  /* player name, end-screen headline */
-    --t-lg:15px;     /* offer club name, section heads   */
-    --t-md:13px;     /* body, table club names           */
-    --t-sm:12px;     /* secondary, table numbers         */
-    --t-xs:11px;     /* labels, eyebrows                 */
-  }
-
-  /* ── Motion ────────────────────────────────────────────────────────────────────────────
-     Only things caused by a tap animate, and only once: the .nu class is set on the freshly
-     rendered block and never on a resumed or re-rendered career, so reopening a finished run
-     does not replay the whole life. */
-  @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @keyframes barFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  @keyframes rowIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-  /* Re-pointed from .resolve/.mbar when the resolution card was folded into the .now row.
-     These selectors are the whole choreography; leaving them aimed at deleted elements would
-     have killed the entrance silently, with nothing to see and nothing to throw. */
-  .nu .crow.now .why{animation:riseIn .34s cubic-bezier(.2,.7,.3,1) both}
-  .nu .mline i{transform-origin:left center;animation:barFill .5s .12s cubic-bezier(.2,.7,.3,1) both}
-  .nu .crow.now{animation:rowIn .3s .06s ease-out both}
-  .offer{will-change:transform}
-  .offer:active{transform:scale(.972)}
-  /* An animation that has already played must not be re-triggered by an unrelated re-render. */
-  @media (prefers-reduced-motion: reduce){
-    .nu .crow.now .why,.nu .mline i,.nu .crow.now{animation:none}
-    .offer,.offer:active{transition:none;transform:none}
-  }
-
-  /* ── Dense identity band ───────────────────────────────────────────────────────────────
-     Replaces a 200px stacked card. Vertical budget is the currency in this screen: every px
-     spent here is a px the career table does not get, and the table is the picture of the life.
-     Anchor left (rating), identity in the middle, age/value right — one row, ~86px. */
-  .band{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--panel2),var(--panel));
-    border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 10px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
-  .bovr{flex:0 0 auto;width:52px;height:52px;border-radius:12px;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;color:#0b0f14;font-variant-numeric:tabular-nums}
-  .bovr .bl{font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.72;line-height:1}
-  .bovr .bn{font-size:22px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-  .bmid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .btop{display:flex;align-items:center;gap:6px;min-width:0}
-  .btop .bname{flex:0 1 auto}
-  .bname{font-size:var(--t-lg);font-weight:800;letter-spacing:-.01em;line-height:1.15;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bchips{display:flex;align-items:center;gap:5px;min-width:0}
-  .chip{font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;
-    background:var(--bg);color:var(--dim);white-space:nowrap}
-  .chip.pos{background:var(--raised);color:var(--txt)}   /* was #2b2038/#d9b8f0 - outside the token set */
-  .bclub{font-size:var(--t-xs);color:var(--dim);white-space:nowrap;overflow:hidden;
-    text-overflow:ellipsis;min-width:0}
-  .bright{flex:0 0 auto;text-align:right}
-  .bkv{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;line-height:1.25}
-  .bkv .k{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--dim)}
-  .bkv .v{font-size:var(--t-md);font-weight:800;font-variant-numeric:tabular-nums}
   .modes{display:inline-flex;background:var(--panel2);border:1px solid var(--line);
     border-radius:11px;padding:3px;gap:3px}
   .mbtn{background:transparent;border:none;color:var(--dim);font:inherit;font-size:14px;font-weight:600;
     padding:9px 18px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s}
   .mbtn.active{background:var(--panel);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.35)}
-  .mbtn .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);
-    vertical-align:2px;margin-left:5px;animation:pulse 2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  body.wc .mbtn.active{color:var(--gold)}
-  /* A club with no crest still needs a face. A monogram tile — two letters on a hue derived
-     from the club's own name — gives every club a stable identity we are allowed to ship,
-     and does the job crests do for the reference game. */
-  .mono{width:40px;height:40px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;
-    justify-content:center;font-weight:800;font-size:15px;letter-spacing:-.01em;position:relative;
-    color:rgba(255,255,255,.95);overflow:hidden;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(0,0,0,.30)}
-  /* The kit stripe. Crests are trademarks we hold no licence for, so we do what Football Manager
-     does after a decade of litigation on exactly this point: a simplified mark in the club's own
-     KIT COLOURS. The bar carries the real colour; the tile behind it is the same hue pushed dark
-     enough to sit in our panel. Clubs missing from club-colours.json keep the hashed hue. */
-  .mono i{position:absolute;left:0;top:0;bottom:0;width:6px}
-  .mono i.two{left:6px;width:3px}
-  .offer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;
-    cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--txt);display:flex;gap:10px;
-    align-items:center;transition:background .15s,border-color .15s,transform .06s}
-  .offer:hover{border-color:var(--raised);background:var(--panel2)}
-  .offer:active{transform:scale(.995)}
-  .offer .obody{flex:1;min-width:0}
-  /* THE REVEAL. A 60/40 choice used to be answered and never resolved on screen - the outcome
-     surfaced only in the end-screen log, half a career later. Now the possibilities flip past,
-     slowing down, and stop on the one that happened. The result is decided by the seed before
-     the first frame; the animation only shows you a decision that has already been made. */
-  .outcome{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
-    padding:12px;margin:12px 0 4px;overflow:hidden}
-  .outcome .rlab{font-size:var(--t-xs);letter-spacing:.7px;text-transform:uppercase;
-    color:var(--dim);font-weight:700}
-  .rslot{display:flex;align-items:center;gap:9px;margin-top:7px;min-height:30px}
-  .rodds{flex:0 0 auto;font-size:var(--t-md);font-weight:800;font-variant-numeric:tabular-nums;
-    min-width:46px;padding:3px 7px;border-radius:7px;background:var(--bg);color:var(--dim);text-align:center}
-  .rtext{flex:1;min-width:0;font-size:var(--t-md);font-weight:700;line-height:1.25}
-  .rslot.spin .rodds,.rslot.spin .rtext{opacity:.55}
-  .rslot.land .rodds{background:var(--accent);color:#06210e}
-  .rslot.land.bad .rodds{background:var(--down);color:#2a0f06}
-  .rslot.land{animation:landPop .32s cubic-bezier(.2,.8,.3,1.4) both}
-  @keyframes landPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
-  .rcopy{font-size:var(--t-md);color:var(--dim);margin-top:8px;line-height:1.45}
-  @media (prefers-reduced-motion: reduce){ .rslot.land{animation:none} }
-  .offer.plain{display:block}                    /* cards with no monogram stack rather than sit in a row */
-  /* A forced event has one option and no choice in it. It should not look like a decision you
-     are making, so it loses the hover affordance and states its cost plainly instead. */
-  .offer.forced{cursor:default;border-color:rgba(229,115,74,.35);background:rgba(229,115,74,.05)}
-  .offer.forced:hover{border-color:rgba(229,115,74,.35);background:rgba(229,115,74,.05)}
-  .offer.forced .ometa{color:var(--down)}
-  .offer.plain .ometa{margin-top:4px}
-  .offer .oclub{font-weight:700;font-size:var(--t-lg);margin-top:1px;line-height:1.2}
-  .offer .ometa{font-size:var(--t-sm);color:var(--dim);margin-top:3px}
-  .offer .stars{color:var(--gold);font-size:var(--t-xs);letter-spacing:.5px}
-  .crow{display:flex;align-items:center;gap:6px;padding:5px 9px;border-bottom:1px solid var(--line);font-size:13px}
-  .crow:last-child{border-bottom:none}
-  /* Age as a chip and the rating as a colour-coded badge. The reference game proved both read
-     faster than plain text; ours goes further by banding the badge colour to the rating, so the
-     arc of a career is legible from the column alone. */
-  .crow .cage{width:26px;flex:0 0 auto;text-align:center;font-size:11px;font-weight:700;
-    color:var(--dim);background:var(--bg);border-radius:6px;padding:2px 0}
-  .crow.now .cage{background:var(--accent);color:#06210e}
-  .crow.now{background:linear-gradient(90deg,rgba(63,185,80,.10),transparent)}
-  .ovr{display:inline-block;min-width:30px;text-align:center;font-size:11.5px;font-weight:800;
-    border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums;color:#0b0f14}
-  .ovr.t1{background:#5b6570;color:#e6edf3}   /* under 60 — squad player   */
-  .ovr.t2{background:#3f8fb9}                 /* 60-69  — solid pro        */
-  .ovr.t3{background:#3fb950}                 /* 70-79  — very good        */
-  .ovr.t4{background:#d8a23a}                 /* 80-87  — star             */
-  .ovr.t5{background:#e5734a}                 /* 88+    — world class      */
-  .crow .cclub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:var(--t-md)}
-  .crow .cst{color:var(--dim);font-size:12px;flex:0 0 auto;font-variant-numeric:tabular-nums}
-  /* Numeric columns are right-aligned and tabular so digits line up down the table — the single
-     cheapest thing that makes a data table read as a data table rather than as text. */
-  .crow .cnum,.chead .cnum{width:31px;text-align:right;font-variant-numeric:tabular-nums;
-    color:var(--dim);font-size:var(--t-sm);flex:0 0 auto}
-  .crow .cval,.chead .cval{width:43px;text-align:right;font-variant-numeric:tabular-nums;
-    color:var(--dim);font-size:11.5px;flex:0 0 auto}
-
-  /* A played block opens into its two seasons on a tap - this is how year-by-year survives the
-     collapse. The hit region is padded out to 36px because a 28px row is under the tap minimum. */
-  .crow.blk{cursor:pointer;position:relative}
-  /* The current block stacks: its normal cells, then what the decision did, then the minutes
-     underline. Left edge carries the rise/fall colour, enough to feel and not enough to shout. */
-  /* The wrapper is emitted on every block row so the markup is uniform, but only the CURRENT row
-     needs it to be a box. Everywhere else it must disappear from layout, or .crow's flex sees one
-     child instead of six and every column collapses. */
-  .crow .nowline{display:contents}
-  .crow.now{display:block;padding:0}
-  .crow.now .nowline{display:flex;align-items:center;gap:6px;padding:5px 9px}
-  .crow.now.rise{border-left:2px solid var(--accent)}
-  .crow.now.fall{border-left:2px solid var(--down)}
-  .why{display:flex;align-items:center;gap:10px;font-size:var(--t-xs);color:var(--dim);
-    padding:0 9px 5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
-  .why b{font-weight:800}
-  .mline{display:block;height:2px;background:var(--bg);margin:0 9px 4px}
-  .mline i{display:block;height:100%}
-  .crow.blk::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
-  .crow.blk:hover{background:var(--panel2)}
-  .crow.blk.open{background:var(--panel2)}
-  .crow.blk:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .srow{display:flex;align-items:center;gap:6px;padding:3px 9px;font-size:var(--t-xs);
-    color:var(--dim);background:var(--bg);border-bottom:1px solid var(--line)}
-  .srow .cage{width:26px;flex:0 0 auto;text-align:center;font-size:10px;color:var(--dim)}
-  .srow .cclub{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
-  .srow .ovr{font-size:10px;padding:0 4px;min-width:26px}
-  .crow.natrow{background:var(--bg);border-top:1px solid var(--line)}
-  /* "uncapped" needs 54px in a 43px cell. Scoped here, never globally: .cclub is flex:1. */
-  .crow.natrow .cval{width:auto;flex:0 0 auto;padding-left:6px}
-  .crow.natrow .cclub{font-weight:600}
-  .crow.natrow .cage{background:transparent;font-size:12px}
-  /* Ghosts read as future because their data cells are EMPTY, not because they are dimmed.
-     opacity:.26 composited --dim on --panel to 1.5173:1 - illegible on a phone in daylight, and
-     so a rule that defeated the "see how much is left to play for" job of the rows themselves.
-     The age chip loses its background instead, or a full-opacity ghost chip would be pixel-
-     identical to a played one (.crow .cage already sets colour and background). */
-  .crow.ghost .cage{background:transparent}
-  .crow.ghost .cclub{color:var(--dim);font-weight:400}
-  .ctable{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
-  .chead{display:flex;gap:6px;padding:3px 9px;font-size:10px;text-transform:uppercase;letter-spacing:.6px;
-    color:var(--dim);background:var(--panel2);border-bottom:1px solid var(--line)}
-  /* The identity card is the only element on screen for the whole run. A lit top edge over a
-     vertical gradient and a left-aligned reading order (emblem > name > context > numbers) is what
-     turns the crest-free constraint into a signature instead of a substitution. */
-  .pcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
-    border-radius:14px;padding:16px;text-align:left;margin:12px 0;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
-  .pid{display:flex;align-items:center;gap:12px}
-  .pid .mono{width:48px;height:48px;font-size:18px;border-radius:12px}
-  .pwho{flex:1;min-width:0}
-  .pcard .pname{font-size:var(--t-title);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-  .pcard .pmeta{font-size:var(--t-sm);font-weight:500;color:var(--dim);margin-top:3px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .strip{display:flex;margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
-  .sitem{flex:1;text-align:center}
-  .sitem:first-child{text-align:left}
-  .sitem:last-child{text-align:right}
-  .sv{font-size:var(--t-lg);font-weight:700;font-variant-numeric:tabular-nums}
-  /* Green means CHANGE, not state. A rating that has just fallen must not print green at 26px. */
-  .sv.big{font-size:var(--t-hero);color:var(--txt);line-height:1.1;letter-spacing:-.02em}
-  .sdelta{font-size:var(--t-sm);font-weight:800;margin-left:5px;vertical-align:.08em}
-  .sl{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-top:4px}
-  .spark{display:block;width:100%;height:34px;margin-top:10px;overflow:visible}
-  .cardwrap{margin:16px 0 4px}
-  .cardimg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
-  .cardbar{display:flex;gap:8px;margin-top:10px}
-  .cardbar .share{flex:1}
-  .ghostbtn{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
-  .sbreak{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--dim);margin-top:6px}
   .cells{display:flex;flex-direction:column;gap:8px;margin:14px 0}
   .cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:10px 12px;display:flex;align-items:center;gap:12px;transition:.25s}
@@ -305,6 +88,7 @@
   .cell .info{flex:1;min-width:0}
   .cell .club{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cell .clue{font-weight:500;font-size:15px;white-space:normal;line-height:1.35}
+  .cell .clue.shut{color:var(--dim)}
   .cell .meta{font-size:12px;color:var(--dim);margin-top:1px}
   .cell .badge{font-size:10px;text-transform:uppercase;letter-spacing:.5px;
     background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--dim)}
@@ -328,8 +112,6 @@
   .pip.miss{background:var(--red);border-color:var(--red)}
   .end{margin-top:16px;text-align:center;display:none}
   .end.show{display:block}
-  .hint{background:rgba(216,162,58,.10);border:1px solid rgba(216,162,58,.35);color:var(--gold);
-    border-radius:9px;padding:9px 13px;font-size:13px;margin:2px 0 6px;text-align:center}
   .end .reveal{font-size:14px;color:var(--dim);margin-top:4px}
   .end .reveal b{color:var(--accent)}
   .end h2{margin:0 0 6px;font-size:20px}
@@ -338,6 +120,15 @@
     white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
   button.share{background:var(--accent);color:#06210e;border:none;border-radius:9px;
     padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer}
+  button.plain{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;
+    padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .endbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  #allDone{color:var(--dim);font-size:13px;margin-top:12px}
+  .legend{text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);background:rgba(216,162,58,.08);border:1px solid rgba(216,162,58,.3);border-radius:10px;padding:8px 10px}
+  .challenge{text-align:center;font-size:14px;font-weight:600;line-height:1.4;background:var(--raised);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .loading{text-align:center;color:var(--dim);font-size:14px;padding:40px 0;min-height:290px}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
     background:#fff;color:#111;padding:10px 18px;border-radius:8px;font-size:14px;
     opacity:0;transition:.3s;pointer-events:none}
@@ -358,19 +149,6 @@
   .about details[open] summary::before{content:'－ '}
   .about details p{margin:6px 0 2px}
 
-  /* ---- grid mode ---- */
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
-  .ghead{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:500;
-    color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 4px;min-height:58px;line-height:1.15}
-  .ghead.corner{background:transparent;border:none}
-  .gcell{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:4px;
-    background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
-  .gcell.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-  .gcell.solved{border-color:var(--green-d);background:linear-gradient(180deg,rgba(46,160,67,.14),transparent);cursor:default}
-  .gcell .gname{color:var(--accent);font-weight:500;font-size:11px;line-height:1.2}
-  .gcell .grar{display:block;margin-top:3px;color:var(--dim);font-size:9px;font-weight:600;letter-spacing:.3px}
-  .gcell .gx{color:var(--red);font-size:16px}
-
   /* ---- mobile ---- */
   @media (max-width:480px){
     body{padding:14px 11px 48px}
@@ -378,7 +156,6 @@
     .sub{font-size:12px;padding:0 4px}
     .controls{gap:7px;margin:12px 0}
     .mbtn{padding:9px 14px;font-size:13px}
-    select{flex:1 1 100%;}                 /* full-width stacked dropdowns — clean & tappable */
     .cells{gap:7px;margin:12px 0}
     .cell{padding:9px 11px;gap:10px}
     .cell .num{width:20px;height:20px;font-size:11px}
@@ -388,40 +165,6 @@
     .status{font-size:12px;margin-top:10px}
     .foot{font-size:10px;margin-top:18px}
   }
-  @media (min-width:381px) and (max-width:480px){
-    select{flex:1 1 46%;}                  /* roomier phones: two dropdowns per row */
-  }
-
-  /* ---- World Cup Final one-day skin (auto-on 2026-07-19 UTC; append ?wc to preview any day) ---- */
-  body.wc{
-    --accent:#f0c040; --gold:#f0c040;
-    background:
-      radial-gradient(120% 85% at 50% -12%, rgba(240,192,64,.14), transparent 60%),
-      radial-gradient(90% 60% at 50% 118%, rgba(58,110,180,.12), transparent 60%),
-      #0a0e1a;
-  }
-  body.wc h1{background:linear-gradient(90deg,#f6d885,#f0c040,#dfa626);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  body.wc .cell.solved{border-color:#8a6a1e;
-    background:linear-gradient(90deg,rgba(240,192,64,.12),transparent)}
-  body.wc .gcell.solved{border-color:#8a6a1e;
-    background:linear-gradient(180deg,rgba(240,192,64,.16),transparent)}
-  body.wc .gcell .gname{color:var(--gold)}
-  body.wc .cell .ans,body.wc .end .reveal b{color:var(--gold)}
-  body.wc button.share{background:linear-gradient(90deg,#f0c040,#e0a828);color:#241a02}
-  body.wc #guess:focus{border-color:var(--gold)}
-  body.wc #streak{color:var(--gold)}
-  .wc-banner{display:none}
-  body.wc .wc-banner{display:block;margin:0 0 14px;text-align:center;
-    border:1px solid rgba(240,192,64,.42);border-radius:12px;padding:11px 12px;
-    background:linear-gradient(180deg,rgba(240,192,64,.13),rgba(240,192,64,.03));
-    box-shadow:0 0 26px rgba(240,192,64,.09)}
-  .wc-banner .kick{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
-  .wc-banner .head{font-size:16px;font-weight:800;margin-top:3px}
-  .wc-spot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:9px;flex-wrap:wrap}
-  .wc-spot .who{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
-  .wc-spot .who .flag{font-size:16px}
-  .wc-spot .vs{color:var(--dim);font-size:11px;font-weight:800;letter-spacing:1.5px}
 </style>
 </head>
 <body>
@@ -433,26 +176,16 @@
 
   </header>
 
-  <div class="wc-banner">
-    <div class="kick">🏆 World Cup Final · one day only</div>
-    <div class="head">Two generations, one crown</div>
-    <div class="wc-spot">
-      <span class="who"><span class="flag">🇦🇷</span> Leo Messi</span>
-      <span class="vs">VS</span>
-      <span class="who"><span class="flag">🇪🇸</span> Lamine Yamal</span>
-    </div>
-  </div>
-
   <div class="controls">
     <div class="modes" id="modeToggle"></div>
   </div>
 
+  <div class="challenge" id="challenge" style="display:none"></div>
+
   <div class="cells" id="cells"></div>
 
-  <div class="hint" id="hint" style="display:none"></div>
-
   <div class="inputrow">
-    <input id="guess" autocomplete="off" spellcheck="false"
+    <input id="guess" aria-label="Player name" autocomplete="off" spellcheck="false"
            placeholder="Type a player name and press Enter…" />
     <div class="sugg" id="sugg" style="display:none"></div>
   </div>
@@ -466,7 +199,8 @@
     <h2 id="endmsg"></h2>
     <div class="reveal" id="reveal"></div>
     <div><pre id="sharetext"></pre></div>
-    <div><button class="share" id="shareBtn">Copy result</button></div>
+    <div class="endbar"><button class="share" id="shareBtn">Copy result</button><button class="plain" id="nextBtn"></button></div>
+    <div id="allDone"></div>
   </div>
 
   <div class="foot">
@@ -475,1364 +209,335 @@
 
   <section class="about">
     <h2>Onze — a daily football Wordle</h2>
-    <p>Onze is a free daily football (soccer) game — a Wordle for football fans, plus a career
-       simulator. Every day there's one new puzzle and one new career, the same for everyone,
-       with a spoiler-free result you can share. No account, no sign-up.</p>
+    <p>Onze is a free daily football (soccer) game — a Wordle for football fans. Every day there is a
+       new puzzle in each mode, the same for everyone, with a spoiler-free result you can share.
+       No account, no sign-up.</p>
     <h3>How to play</h3>
     <ol>
-      <li><b>Squads:</b> you're shown five mystery club-and-season line-ups. Name any one player who was in each squad that season.</li>
+      <li><b>Squads:</b> you're shown five clubs, each with a season. Name any one player who was in each squad that season.</li>
       <li>Type a player's name and press Enter — autocomplete helps, and spelling or accents don't have to be exact.</li>
       <li>You get six guesses. A row turns green when you've named a player from that club.</li>
       <li><b>Mystery player:</b> guess a hidden footballer from clues that unlock one at a time — the fewer clues you need, the better your score.</li>
-      <li><b>Career:</b> start as a 16-year-old at the day's club, pick your position, and make around
-          eleven decisions — stay and fight for your place, go on loan, chase game time or chase
-          prestige. Events land along the way, from a cup final on a bad ankle to a first
-          international call-up. Retire with a year-by-year career table, a trophy cabinet, caps for
-          your country and a score out of 100.</li>
+      <li><b>Challenge a friend:</b> your shared result opens the same puzzle for them, with your score to beat.</li>
     </ol>
     <h3>FAQ</h3>
     <details><summary>Is there a Wordle for football?</summary>
       <p>Yes — Onze is a daily football Wordle: one new puzzle a day, the same for everyone, with a shareable spoiler-free result.</p></details>
     <details><summary>Is Onze free?</summary>
       <p>Completely free, and you don't need an account or sign-up.</p></details>
-    <details><summary>Is there a football career simulator?</summary>
-      <p>Yes — Career mode. Everyone starts the same 16-year-old at the same club each day, so careers
-         are comparable, but they fork completely on your decisions. One career per day.</p></details>
     <details><summary>When does the puzzle change?</summary>
       <p>A new puzzle appears every day at midnight UTC, so players everywhere get the same daily puzzle.</p></details>
     <details><summary>Do I have to spell names perfectly?</summary>
       <p>No — matching is lenient, so accents and small spelling differences are fine, and the autocomplete will help you.</p></details>
   </section>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-// game.js is versioned like the data files. Without this a browser can run a CACHED module
-// against fresh data after a deploy — which during development produced a NaN rating, and in
-// production would silently give some players a different career. Bump APP_V with game.js.
-const APP_V = '2026-10-31b';
-const { norm, matchKey, hashStr, mulberry32, todayStr, bumpStreak, liveStreak,
-         buildPuzzle, buildLinkPuzzle, buildGridPuzzle, buildPlayerPuzzle, answerKeys, cellRarity,
-         simulateCareer, careerStart, scoreCareer, CAREER, CAREER_POSITIONS, parScore, roadNotTaken,
-         isLastStretch, sharePath, careerBadges } = await import('./game.js?v=' + APP_V);
+// Both versions are cache-busters: without them a browser can run an old copy of one file against a
+// new copy of the other. Bump APP_V with game.js, DATA_V with anything in data/.
+const APP_V = '2026-12-30';
+const DATA_V = '2026-12-30';
+const { norm, matchKey, todayStr, bumpStreak, liveStreak, unpackSquads, buildPuzzle, buildPlayerPuzzle,
+        answerKeys, challengeCode, readChallenge } = await import('./game.js?v=' + APP_V);
 
+const $ = id => document.getElementById(id);
 const MAX_GUESSES = 6;
-// DATA_V: cache-buster for the data files. BUMP THIS whenever data/*.json changes, or players with
-// a cached copy see a DIFFERENT daily puzzle than everyone else (the mystery-player pick depends on
-// pool size — the 150→300 pool change split users onto two different daily players).
-const DATA_V = '2026-12-01';
-const MODES = [
-  ['squad','📋 Squads'],
-  // ['link','🔗 Find the link'],   // hidden Jun 2026 (kept in code/data — re-add this line to bring it back)
-  // ['grid','▦ Grid'],             // removed Jul 2026 — simplified UI (code/data kept — re-add this line to bring it back)
-  ['player','🕵️ Mystery player'],
-  ['career','🎽 Career'],
-];
-// League and difficulty are no longer player-facing — every squad puzzle is Top-5 mixed, medium.
-// (The per-league / easy / hard code paths stay in game.js, just not exposed.) See onze:lastMode below.
-const FIXED_LEAGUE = 'WORLD', FIXED_DIFF = 'medium';
-let MODE = 'squad';
-const GRID_GUESSES = 9;
-
-let CAREER_PACE = localStorage.getItem('onze:pace') || 'normal';
-// Set only by a decision tap. A resumed career, a mode switch or a reload must render instantly —
-// replaying twenty years of animation because someone reopened the tab would be maddening.
-let CAREER_ANIMATE = false;
-let DATA, CLUES = [], CLUBS = [], EVENTS = [], STATE, ALL_NAMES = [], PLAYERS = {};
+const MODES = {
+  squad:  { tab:'📋 Squads', sub:'Name one player from each squad — that exact club, that exact season.',
+            ask:'Type a player name and press Enter…' },
+  player: { tab:'🕵️ Mystery player', sub:'Guess the mystery player — a new clue with every wrong guess.',
+            ask:'Name the mystery player…' },
+};
+const DAY = todayStr();                      // the day this tab was opened on
+let MODE = 'squad', CH = null;               // CH = the challenge link that opened the page, if any
+let DATA = null, CLUES = null, STATE = null, ALL_NAMES = [];
 let STREAK = { last:'', cur:0, best:0 };
-// One-day World Cup Final skin: auto-on for the final (2026-07-19, UTC via todayStr), or forced with ?wc / ?final.
-// Cosmetic only — no puzzle/logic/share changes. Reverts by itself the next day.
-let WC_FORCE_DATE = null;   // set in preview so the mystery player shows the final-day featured pick early
-function applyFinalTheme(){
-  const forced = /[?&](wc|final)(=|&|$)/.test(location.search);
-  if(todayStr() !== '2026-07-19' && !forced) return;
-  document.body.classList.add('wc');
-  document.title = '🏆 Onze — World Cup Final';
-  if(forced && todayStr() !== '2026-07-19') WC_FORCE_DATE = '2026-07-19';
+
+// ── Statistics ───────────────────────────────────────────────────────────────────────────────
+// Counts how far players get: open, first-guess, won or lost, share, per mode. Our own counter
+// (worker/stats.js) adds one to a number for the day. We send the event name and nothing else, once per
+// day and browser; the list of what was already counted today stays in this browser.
+// Open onzedaily.com/?nostats once to leave a browser out.
+const STATS = 'https://api.onzedaily.com/play';
+if(/[?&]nostats\b/.test(location.search)) localStorage.setItem('onze:nostats', '1');
+function track(name){
+  try{
+    if(location.hostname !== 'onzedaily.com' || navigator.webdriver || localStorage.getItem('onze:nostats')) return;
+    const today = todayStr(), was = JSON.parse(localStorage.getItem('onze:counted') || '[]'), names = was[0] === today ? was : [today];
+    if(names.includes(name)) return;
+    localStorage.setItem('onze:counted', JSON.stringify([...names, name]));
+    if(!(navigator.sendBeacon && navigator.sendBeacon(STATS, name)))
+      fetch(STATS, { method:'POST', body:name, mode:'no-cors', keepalive:true }).catch(() => {});
+  }catch(e){}
 }
+
+// ── Data: each mode loads only its own file ──────────────────────────────────────────────────
+const getJson = f => fetch('data/' + f + '?v=' + DATA_V).then(r => { if(!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+let squadsP = null, cluesP = null;
+function loadSquads(){
+  return squadsP || (squadsP = getJson('squads.json').then(f => {
+    DATA = unpackSquads(f);
+    ALL_NAMES = [...new Set(DATA.players.map(p => p.d))].map(d => { const nk = norm(d); return { d, nk, lk: nk.split(' ').pop() }; })
+      .sort((a, b) => a.d.localeCompare(b.d));
+  }).catch(e => { squadsP = null; throw e; }));
+}
+function loadClues(){
+  return cluesP || (cluesP = getJson('player-clues.json').then(c => { CLUES = c; }).catch(e => { cluesP = null; throw e; }));
+}
+
+// ── Streak ───────────────────────────────────────────────────────────────────────────────────
 function renderStreak(){
-  const n=liveStreak(STREAK), el=document.getElementById('streak');
-  if(n>0){ el.textContent = `🔥 ${n}-day streak` + (STREAK.best>n?` · best ${STREAK.best}`:''); el.style.display=''; }
-  else el.style.display='none';
+  const n = liveStreak(STREAK), el = $('streak');
+  if(n > 0) el.textContent = `🔥 ${n}-day streak` + (STREAK.best > n ? ` · best ${STREAK.best}` : '');
+  el.style.display = n > 0 ? '' : 'none';
 }
-function recordPlay(){                                        // call when a daily is completed (once/day)
-  if(STREAK.last!==todayStr()){ STREAK=bumpStreak(STREAK); localStorage.setItem('onze:streak',JSON.stringify(STREAK)); }
+function recordPlay(){                       // a finished puzzle of the day counts once; an old challenge does not
+  if(STATE.puzzle.date !== DAY) return;
+  if(STREAK.last !== todayStr()){ STREAK = bumpStreak(STREAK); localStorage.setItem('onze:streak', JSON.stringify(STREAK)); }
   renderStreak();
 }
 
-// Core game logic (name matching, daily PRNG, puzzle builders, rarity) lives in ./game.js
-// so the browser and the Node tests/health-check run the exact same code — see the import above.
-
-function loadState(mode, league, diff){
-  const key='onze:'+todayStr()+':'+mode+':'+league+':'+diff;
-  const saved=localStorage.getItem(key);
-  let st;
-  if(mode==='link'){
-    const puzzle=buildLinkPuzzle(DATA, diff);
-    st={key, mode, league, diff, puzzle, answer:null, guesses:[], done:false};
-    if(saved){try{const s=JSON.parse(saved); if(s.sig===puzzle.sig){st.answer=s.answer;st.guesses=s.guesses;st.done=s.done;}}catch(e){}}
-  } else if(mode==='grid'){
-    const puzzle=buildGridPuzzle(DATA, diff);
-    st={key, mode, league, diff, puzzle, cells:Array(9).fill(null), rarity:Array(9).fill(null), active:null, guesses:[], done:false};
-    if(saved){try{const s=JSON.parse(saved); if(s.sig===puzzle.sig){st.cells=s.cells;st.rarity=s.rarity||Array(9).fill(null);st.guesses=s.guesses;st.done=s.done;}}catch(e){}}
-  } else if(mode==='career'){
-    // A career is a pure function of (date, path) — we persist ONLY the decisions.
-    st={key, mode, league, diff, path:[], done:false};
-    if(saved){try{const s2=JSON.parse(saved); if(s2.sig===careerSig()){st.path=s2.path||[];st.done=!!s2.done;}}catch(e){}}
-  } else if(mode==='player'){
-    const puzzle=buildPlayerPuzzle(CLUES, WC_FORCE_DATE);
-    st={key, mode, league, diff, puzzle, shown:1, guesses:[], done:false, win:false};
-    if(saved){try{const s=JSON.parse(saved); if(s.sig===puzzle.sig){st.shown=s.shown;st.guesses=s.guesses;st.done=s.done;st.win=s.win;}}catch(e){}}
-  } else {
-    const puzzle=buildPuzzle(DATA, league, diff);
-    st={key, mode, league, diff, puzzle, solved:Array(puzzle.cells.length).fill(null), guesses:[], done:false};
-    if(saved){try{const s=JSON.parse(saved); if(s.sig===cellsSig(puzzle)){st.solved=s.solved;st.guesses=s.guesses;st.done=s.done;}}catch(e){}}
-  }
+// ── State: one saved game per day and mode ───────────────────────────────────────────────────
+// The key keeps the words of the old league and difficulty menus, so games in progress survive.
+const saveKey = (mode, date) => 'onze:' + date + ':' + mode + ':WORLD:medium';
+const sigOf = (mode, p) => mode === 'player' ? p.sig : p.cells.map(c => c.cid + '@' + c.season).join('|');
+const readSave = (mode, date) => { try{ return JSON.parse(localStorage.getItem(saveKey(mode, date))) || {}; }catch(e){ return {}; } };
+function loadState(mode, date){
+  const puzzle = mode === 'player' ? buildPlayerPuzzle(CLUES, date) : buildPuzzle(DATA, date);
+  const st = mode === 'player'
+    ? { mode, puzzle, shown:1, guesses:[], done:false, win:false }
+    : { mode, puzzle, solved:puzzle.cells.map(() => null), guesses:[], done:false };
+  const s = readSave(mode, date);
+  if(s.sig === sigOf(mode, puzzle)) for(const k of Object.keys(st)) if(k !== 'mode' && k !== 'puzzle' && s[k] !== undefined) st[k] = s[k];
   return st;
 }
-function cellsSig(p){return p.cells.map(c=>c.cid+'@'+c.season).join('|');}
 function save(){
-  const sig = STATE.mode==='career' ? careerSig()
-    : (STATE.mode==='link'||STATE.mode==='grid'||STATE.mode==='player') ? STATE.puzzle.sig : cellsSig(STATE.puzzle);
-  let body;
-  if(STATE.mode==='link') body={sig, answer:STATE.answer, guesses:STATE.guesses, done:STATE.done};
-  else if(STATE.mode==='grid') body={sig, cells:STATE.cells, rarity:STATE.rarity, guesses:STATE.guesses, done:STATE.done};
-  else if(STATE.mode==='career') body={sig:careerSig(), path:STATE.path, done:STATE.done};
-  else if(STATE.mode==='player') body={sig, shown:STATE.shown, guesses:STATE.guesses, done:STATE.done, win:STATE.win};
-  else body={sig, solved:STATE.solved, guesses:STATE.guesses, done:STATE.done};
-  localStorage.setItem(STATE.key, JSON.stringify(body));
+  const { mode, puzzle, ...rest } = STATE;
+  localStorage.setItem(saveKey(mode, puzzle.date), JSON.stringify({ sig:sigOf(mode, puzzle), ...rest }));
 }
+const isWin = () => STATE.mode === 'player' ? STATE.win : STATE.solved.every(Boolean);
+const myScore = () => !isWin() ? 0 : STATE.mode === 'player' ? STATE.shown : STATE.guesses.length;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : w === 'guess' ? 'es' : 's');
+const shortDate = date => { const d = new Date(date + 'T00:00:00Z'); return d.getUTCDate() + ' ' + d.toLocaleString('en', { month:'short', timeZone:'UTC' }); };
 
-// ── Analytics ────────────────────────────────────────────────────────────────────────────────
-// Cloudflare Web Analytics is already loaded (cookieless, no API key, no backend). It counts page
-// views but cannot answer the questions that matter: does anyone FINISH a career, or bounce at the
-// position picker? So we send a handful of named events as virtual pageviews — the only channel a
-// script-tag-only setup gives us. No identifiers, no payload beyond the event name; ad-blockers
-// suppress it, which is expected and fine (the numbers are a floor, never a census).
-function track(name){
-  try{
-    if(!window.__cfBeacon && !document.querySelector('script[data-cf-beacon]')) return;
-    const b = navigator.sendBeacon; if(!b) return;
-    // Cloudflare records the path; a virtual path is the whole message.
-    const url = '/_e/' + encodeURIComponent(name);
-    if(window.__onzeSent && window.__onzeSent[name]) return;      // once per session per event
-    (window.__onzeSent = window.__onzeSent || {})[name] = 1;
-    const img = new Image(); img.src = url + '?t=' + Date.now();  // 404s by design; the request IS the signal
-  }catch(e){}
+// ── Rendering ────────────────────────────────────────────────────────────────────────────────
+function el(cls, html){ const d = document.createElement('div'); d.className = cls; d.innerHTML = html || ''; return d; }
+function render(){
+  $('cells').replaceChildren();
+  renderChallenge();
+  if(STATE.mode === 'player') renderPlayer(); else renderSquad();
+  $('guess').disabled = STATE.done;
+  $('end').classList.toggle('show', STATE.done);
+  if(STATE.done) showEnd();
 }
-
-// ── Career mode ──────────────────────────────────────────────────────────────────────────────
-// A career is a pure projection of (date, decision path). We store only the path, so a reload
-// recomputes an identical career and can never re-roll an outcome.
-// SIM_V: bump ONLY when a change alters simulation OUTPUT - balance constants, the offer band,
-// the event catalogue, scoring. Never for a view change. A stored path replayed against different
-// rules is a different career, and 'Your last careers' prints yesterday's stored score directly
-// beside today's recomputed one, so a silent rules change makes the two incomparable side by side.
-// Deliberately not APP_V, which is documented above as bumped with every game.js edit including
-// cosmetic ones.
-const SIM_V = '2026-08-03b';
-function careerSig(){ const st=careerStart(CLUBS, todayStr()); return todayStr()+'|'+SIM_V+'|'+CLUBS.length+'|'+st.club.name+'|'+CAREER_PACE; }
-// Three-letter country code, the way a squad list writes it. Falls back to the first three
-// letters so an unmapped country still renders as a chip rather than a gap.
-const NAT3={Germany:'GER',England:'ENG',Spain:'ESP',Italy:'ITA',France:'FRA',Netherlands:'NED',
- Portugal:'POR',Belgium:'BEL',Brazil:'BRA',Argentina:'ARG',Turkey:'TUR',Scotland:'SCO',Austria:'AUT',
- Switzerland:'SUI',Greece:'GRE',Denmark:'DEN',Czechia:'CZE',Croatia:'CRO',Ukraine:'UKR',Serbia:'SRB',
- Poland:'POL',Norway:'NOR',Sweden:'SWE',Russia:'RUS',Romania:'ROU',Hungary:'HUN',Bulgaria:'BUL',
- Israel:'ISR',Cyprus:'CYP',Mexico:'MEX',USA:'USA','Saudi Arabia':'KSA',Japan:'JPN','South Korea':'KOR',
- Uruguay:'URU',Colombia:'COL',Chile:'CHI',Australia:'AUS',Qatar:'QAT',UAE:'UAE',Egypt:'EGY',
- Morocco:'MAR','South Africa':'RSA'};
-const natCode = c => NAT3[c] || (c||'').slice(0,3).toUpperCase();
-const ovrTier = v => v>=88?'t5' : v>=80?'t4' : v>=70?'t3' : v>=60?'t2' : 't1';
-const stars = p => '★'.repeat(Math.max(1,Math.min(5,Math.ceil((p-34)/13)))) + '☆'.repeat(5-Math.max(1,Math.min(5,Math.ceil((p-34)/13))));
-// Stable colour per club, derived from its own name — no lookup table to maintain, and two clubs
-// never collide visually within one career because the career only ever shows a handful at once.
-// Twelve stops, cyan → magenta, deliberately skipping the green band (95-165) and the gold/orange
-// band (15-60) so a club colour can never collide with a semantic colour. Quantising also makes the
-// tiles read as a SET, which is what a wall of real crests does for the reference game.
-const MONO_HUES=[196,208,220,232,244,256,268,280,292,308,324,340];
-function clubHue(name){ let h=0; for(const ch of name) h=(h*31+ch.charCodeAt(0))>>>0; return MONO_HUES[h%MONO_HUES.length]; }
-// Under the no-crests rule the monogram IS the crest, so the two letters have to be the ones a fan
-// would pick. Three things were wrong here. The prefix was stripped into `words` but the single-word
-// fallback re-read the ORIGINAL name, so every club left with one word after stripping printed the
-// prefix back: FC Barcelona → "FC", AC Milan → "AC", CR Flamengo → "CR". A founding year taken as
-// the second token gave "B0" for Bayer 04 Leverkusen and "C1" for Como 1907. And a strip that ran
-// once left "1. FC Nürnberg" as "FN". \p{L} rather than [A-Za-zÀ-ÿ] because the latter stops before
-// Latin Extended-A and would mangle Śląsk Wrocław, Widzew Łódź and İstanbul Başakşehir.
-const MONO_PREFIX=/^(1\.|FC|AC|AS|SC|SS|CF|CD|SV|VfB|VfL|RC|SL|CR|SE)\s+/i;
-function monoLetters(name){
-  let stripped=name;
-  for(let i=0;i<3&&MONO_PREFIX.test(stripped);i++) stripped=stripped.replace(MONO_PREFIX,'');
-  const words=stripped.split(/[\s.\-_&]+/).filter(Boolean);
-  const second=words.slice(1).find(w=>/^\p{L}/u.test(w));
-  return (second ? words[0][0]+second[0]
-                 : stripped.replace(/[^\p{L}]/gu,'').slice(0,2)).toUpperCase();
-}
-// Kit colours, loaded from data/club-colours.json (Wikipedia home-kit params, 865 of 916 clubs).
-// NOT crests: a crest is a registered trademark and we hold no licence. Manchester United sued
-// Sega over Football Manager in 2018 on exactly this ground - and notably also over Sega NOT
-// showing the crest where a consumer expected it. Sega's answer, through the whole case, was a
-// simplified mark in the club's colours, which is what this is.
-let CLUB_COLOURS = {};
-const clamp01=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-function hexHsl(hex){
-  const n=parseInt(hex,16), r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255;
-  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn;
-  if(!d) return {h:0,s:0,l};
-  const sat=l>.5 ? d/(2-mx-mn) : d/(mx+mn);
-  let h; if(mx===r) h=((g-b)/d+(g<b?6:0)); else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
-  return {h:h*60, s:sat, l};
-}
-const hsl=(h,s,l)=>'hsl('+Math.round(h)+' '+Math.round(s*100)+'% '+Math.round(l*100)+'%)';
-function monogram(club){
-  const letters=monoLetters(club.name), cc=CLUB_COLOURS[club.name];
-  if(!cc){
-    const h=clubHue(club.name);
-    return '<div class="mono" style="background:linear-gradient(155deg,hsl('+h+' 30% 40%),hsl('+h+' 36% 26%))">'+letters+'</div>';
-  }
-  const bars=cc.slice(0,2).map((c,i)=>{
-    const k=hexHsl(c);
-    // A pure-white kit must stay white and a pure-black kit must stay dark, but neither may
-    // vanish: the bar is clamped into a band where it is always visible against the tile.
-    return '<i'+(i?' class="two"':'')+' style="background:'+hsl(k.h,k.s,clamp01(k.l,.30,.92))+'"></i>';
-  }).join('');
-  const k=hexHsl(cc[0]);
-  const bg=hsl(k.h, Math.min(k.s,.50), clamp01(k.l*.34+.09,.13,.28));
-  return '<div class="mono" style="background:linear-gradient(155deg,'+bg+','+
-    hsl(k.h,Math.min(k.s,.50),clamp01(k.l*.24+.06,.10,.21))+')">'+bars+letters+'</div>';
-}
-// Short forms are load-bearing, not cosmetic: with the long ones the merged meta line wraps and
-// the card grows from 62px to 72px on all three offers.
-const STATUS_LABEL = { loan:'guaranteed', guaranteed:'guaranteed',
-  rotation:'rotation', stay:'fight for it', prospect:"you'll wait" };
-
-// The delta rides beside the rating, so green/orange encodes movement while the number itself
-// stays neutral — a fallen rating no longer renders in the colour that means "good".
-function ratingDelta(c){
-  if(c.rows.length<1) return '';
-  const cur=c.rows[c.rows.length-1].ovrEnd, prev=c.rows.length>1? c.rows[c.rows.length-2].ovrEnd : 50;
-  const d=Math.round(cur-prev); if(!d) return '';
-  return '<span class="sdelta" style="color:'+(d>0?'var(--accent)':'var(--down)')+'">'+(d>0?'+':'')+d+'</span>';
-}
-
-const stat = (label, v, big) => '<div class="sitem"><div class="sv'+(big?' big':'')+'">'+v+'</div>'+
-  '<div class="sl">'+label+'</div></div>';
-
-// Which grain the ledger draws at. 'block' is the shipped default; ?rows=year is a temporary
-// review aid so the two can be compared on a real device before the call is made permanent.
-const ROW_GRAIN = new URLSearchParams(location.search).get('rows') === 'year' ? 'year' : 'block';
-// Which block is expanded into its seasons. Module scope, not STATE: opening a row is a view
-// action, it never enters the decision path, so the pure-function-of-decisions contract holds.
-let CAREER_OPEN = null;
-// Set when an event option is tapped, consumed by the next render. Purely presentational, never
-// in STATE.path — a resumed career shows no reveal, which is right: you already saw it.
-let CAREER_REVEAL = null;
-
-function ledgerCells(age, club, ovr, apps, ga, val, extra){
-  return '<span class="cage">'+age+'</span>'+
-    '<span class="cclub">'+club+'</span>'+
-    '<span class="cnum">'+(ovr===''?'':'<i class="ovr '+ovrTier(ovr)+'">'+ovr+'</i>')+'</span>'+
-    '<span class="cnum">'+apps+'</span>'+
-    '<span class="cnum">'+ga+'</span>'+
-    '<span class="cval">'+val+'</span>';
-}
-
-// The resolution, folded onto the row it describes. Everything the old card said that the row
-// does not already say: how far the rating moved, how far the value moved, and the share of
-// available minutes - the number the simulation actually turns on, and the reason a choice
-// worked or did not. The minutes bar becomes the row's own 2px underline.
-function whyStrip(r, prev, gk){
-  const dOvr = Math.round(r.ovrEnd - (prev ? prev.ovrEnd : 50));
-  const dVal = r.value - (prev ? prev.value : 0.1);
-  const arrow = v => v>0?'▲':v<0?'▼':'–';
-  const col   = v => v>0?'var(--accent)':v<0?'var(--down)':'var(--dim)';
-  const mins  = Math.round(r.m*100);
-  return '<span class="why">'+
-      '<b style="color:'+col(dOvr)+'">'+arrow(dOvr)+' '+(dOvr>0?'+':'')+dOvr+' OVR</b>'+
-      '<b style="color:'+col(dVal)+'">'+arrow(dVal)+' '+(dVal>=0?'+':'−')+money(Math.abs(dVal))+'</b>'+
-      '<span>'+mins+'% mins</span>'+
-      (r.honours&&r.honours.length? '<span style="color:var(--gold)">🏆 '+r.honours.map(h=>h.comp).join(' · ')+'</span>':'')+
-    '</span>'+
-    '<span class="mline"><i style="width:'+mins+'%;background:'+(r.m<0.25?'var(--down)':'var(--accent)')+'"></i></span>';
-}
-
-// Flip through the possibilities, decelerating, and stop on the one the seed already chose.
-// Nothing here decides anything: `landKey` is passed in, and a player who reloads mid-spin gets
-// the same result, because the result was never in the animation.
-function revealOutcome(ev, optIdx, landKey, copy){
-  const opt = ev.options[Math.min(optIdx, ev.options.length-1)];
-  const odds = opt.odds || [];
-  const box = document.createElement('div'); box.className='outcome';
-  const shortOf = k => (opt.outcomes[k] && opt.outcomes[k].short) || k;
-  const pctOf   = k => Math.round((odds.find(o=>o[0]===k)||[0,0])[1]*100);
-  box.innerHTML = '<div class="rlab">'+opt.label+'</div>'+
-    '<div class="rslot"><span class="rodds"></span><span class="rtext"></span></div>'+
-    '<div class="rcopy" hidden></div>';
-  const slot = box.querySelector('.rslot'), oddsEl = box.querySelector('.rodds'),
-        textEl = box.querySelector('.rtext'), copyEl = box.querySelector('.rcopy');
-  const paint = k => { oddsEl.textContent = pctOf(k)+'%'; textEl.textContent = shortOf(k); };
-  const land = () => {
-    paint(landKey);
-    slot.classList.remove('spin');
-    slot.classList.add('land');
-    // "bad" is the losing branch: the one that is not the first-listed outcome of this option.
-    if(odds.length > 1 && odds[0][0] !== landKey) slot.classList.add('bad');
-    copyEl.textContent = copy; copyEl.hidden = false;
-  };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(odds.length < 2 || still){ land(); return box; }
-  // decelerating flip: fast at first, and always ending on the real outcome
-  slot.classList.add('spin');
-  let i = 0, delay = 55;
-  const tick = () => {
-    paint(odds[i % odds.length][0]); i++;
-    delay *= 1.28;
-    if(delay < 260) setTimeout(tick, delay); else setTimeout(land, delay);
-  };
-  tick();
-  return box;
-}
-
-function buildLedger(c, s){
-  const t=document.createElement('div'); t.className='ctable';
-  const gk = s.pos==='GK';
-  let html='<div class="chead"><span style="width:26px">Age</span><span style="flex:1">Club</span>'+
-      '<span class="cnum">OVR</span><span class="cnum">Apps</span><span class="cnum">'+(gk?'CS':'G/A')+'</span>'+
-      '<span class="cval">Value</span></div>';
-  const last = c.rows.length-1;
-  const prevRow = c.rows[last-1];
-  const dOvr = c.rows.length ? Math.round(c.rows[last].ovrEnd-(prevRow? prevRow.ovrEnd : 50)) : 0;
-  c.rows.forEach((r,bi)=>{
-    const hon = r.honours&&r.honours.length
-      ? ' <span style="color:var(--gold)">🏆'+(r.honours.length>1?r.honours.length:'')+'</span>' : '';
-    const club = r.club.name+(r.loan?' <span style="color:var(--dim);font-weight:400">(loan)</span>':'')+hon;
-    if(ROW_GRAIN==='year'){
-      (r.seasons||[{age:r.age,ovr:r.ovr,apps:r.apps,goals:r.goals,assists:r.assists,cs:r.cs}]).forEach((sn,i)=>{
-        html+='<div class="crow'+(bi===last?' now':'')+'"'+(i===0?'':' style="border-top:none"')+'>'+
-          ledgerCells(sn.age, i===0?club:'<span style="color:var(--dim);font-weight:400">↳</span>',
-                      sn.ovr, sn.apps, gk?sn.cs:(sn.goals+'/'+sn.assists), i===0?money(r.value):'')+'</div>';
-      });
-      return;
-    }
-    // BLOCK TOTALS, not seasons[0]. seasons[] is a presentational split of a block the engine
-    // never simulated separately, so reading sn.* here would silently halve every number.
-    const open = CAREER_OPEN===bi;
-    const good = bi===last && (dOvr>=4 || (r.honours&&r.honours.length));
-    const bad  = bi===last && (dOvr<=-3 || r.m<0.20);
-    html+='<div class="crow blk'+(bi===last?' now':'')+(open?' open':'')+
-      (good?' rise':bad?' fall':'')+'" data-blk="'+bi+'" tabindex="0" role="button" '+
-      'aria-expanded="'+open+'" aria-label="Age '+r.age+', '+r.club.name+' — show both seasons">'+
-      '<span class="nowline">'+
-        ledgerCells(r.age, club, r.ovrEnd, r.apps, gk?r.cs:(r.goals+'/'+r.assists), money(r.value))+
-      '</span>'+
-      (bi===last ? whyStrip(r, prevRow, gk) : '')+'</div>';
-    if(open){
-      (r.seasons||[]).forEach(sn=>{
-        html+='<div class="srow">'+ledgerCells(sn.age,
-          '<span style="color:var(--dim)">↳ season</span>', sn.ovr, sn.apps,
-          gk?sn.cs:(sn.goals+'/'+sn.assists), '')+'</div>';
-      });
-    }
-  });
-  // Everything still ahead, pre-printed. This is what makes the slab a constant height: the
-  // table is the same size at the first decision as at the last. Blocks, not years - and only
-  // while a career is still running.
-  if(!c.done && c.rows.length < CAREER.BLOCKS){
-    if(ROW_GRAIN==='year'){
-      for(let a=16+c.rows.length*2; a<16+CAREER.BLOCKS*2; a++)
-        html+='<div class="crow ghost">'+ledgerCells(a,'·','','','','')+'</div>';
-    } else {
-      for(let k=c.rows.length; k<CAREER.BLOCKS; k++)
-        html+='<div class="crow ghost">'+ledgerCells(16+2*k,'·','','','','')+'</div>';
-    }
-  }
-  const capsTotal=(c.caps&&c.caps.total)||0, capGoals=(c.caps&&c.caps.goals)||0;
-  html+='<div class="crow natrow"><span class="cage">🌍</span>'+
-    '<span class="cclub">'+s.nat+'</span><span class="cnum"></span>'+
-    '<span class="cnum">'+(capsTotal||'–')+'</span>'+
-    '<span class="cnum">'+(capsTotal? (gk?'–':capGoals) : '–')+'</span>'+
-    '<span class="cval">'+(capsTotal? 'caps' : 'uncapped')+'</span></div>';
-  t.innerHTML = html;
-  // Tap a played block to open its two seasons. Rebuilt in place rather than through render(),
-  // so opening a row never replays the entrance animation or re-runs the simulation.
-  t.querySelectorAll('.crow.blk').forEach(row=>{
-    const toggle=()=>{
-      const bi=+row.dataset.blk;
-      CAREER_OPEN = CAREER_OPEN===bi ? null : bi;
-      const fresh=buildLedger(c,s);
-      t.replaceWith(fresh);
-    };
-    row.onclick=toggle;
-    row.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } };
-  });
-  return t;
-}
-
-function renderCareer(){
-  // Declared as a hoisted function, not a const: the position-picker branch returns before the
-  // table is built and would otherwise hit the temporal dead zone.
-  function appendTable(){ if(window.__careerTable){ document.getElementById('cells').appendChild(window.__careerTable); window.__careerTable=null; } }
-  const cells=document.getElementById('cells'); cells.innerHTML='';
-  cells.classList.toggle('nu', CAREER_ANIMATE); CAREER_ANIMATE=false;
-  document.getElementById('hint').style.display='none';
-  document.getElementById('pips').innerHTML='';
-  document.querySelector('.inputrow').style.display='none';   // career is tapped, not typed
-  track('career_opened');
-  if(!localStorage.getItem('onze:seenCareer')){
-    localStorage.setItem('onze:seenCareer','1');
-    const d=document.querySelector('#modeToggle .dot'); if(d) d.remove();
-  }
-  const c = simulateCareer(CLUBS, todayStr(), STATE.path, EVENTS, CAREER_PACE);
-  const s = c.start;
-
-  // pace: how eventful the run is. Only offered before the career starts — changing it mid-run
-  // would alter which events fired, and the whole contract is that a career cannot be re-rolled.
-  if(c.needsPosition){
-    const paces=[['express','Express','A quick run'],['normal','Normal','Balanced'],['story','Story','Eventful']];
-    const bar=document.createElement('div');
-    bar.style.cssText='display:flex;gap:6px;justify-content:center;margin:0 0 4px';
-    bar.innerHTML=paces.map(([id,lbl,sub])=>'<button type="button" class="mbtn pacebtn'+(CAREER_PACE===id?' active':'')+
-      '" data-pace="'+id+'" style="min-height:44px;padding:0 16px;font-size:13px">'+lbl+'</button>').join('');
-    bar.querySelectorAll('.pacebtn').forEach(b=>b.onclick=()=>{
-      CAREER_PACE=b.dataset.pace; localStorage.setItem('onze:pace',CAREER_PACE); render(); });
-    cells.appendChild(bar);
-    const hint=document.createElement('div');
-    hint.style.cssText='text-align:center;font-size:11px;color:var(--dim);margin-bottom:10px';
-    hint.textContent=(paces.find(p=>p[0]===CAREER_PACE)||paces[1])[2]+' — how often life interrupts your career';
-    cells.appendChild(hint);
-  }
-
-  // first decision of all: what do you play?
-  if(c.needsPosition){
-    const card=document.createElement('div'); card.className='pcard';
-    card.innerHTML='<div class="pname">'+s.surname+'</div>'+
-      '<div class="pmeta">16 · #'+s.number+' · '+s.foot+' footed · '+s.club.name+'</div>';
-    cells.appendChild(card);
-    const head=document.createElement('div'); head.style.cssText='font-weight:700;margin:14px 0 8px;font-size:15px';
-    head.textContent='What do you play?';
-    cells.appendChild(head);
-    const wrap=document.createElement('div'); wrap.style.cssText='display:flex;flex-direction:column;gap:8px';
-    (c.positions||CAREER_POSITIONS).forEach(pos=>{
-      const b=document.createElement('button'); b.className='offer'; b.type='button';
-      b.className='offer plain';
-      b.innerHTML='<div class="obody"><div class="oclub">'+pos.name+'</div>'+
-                  '<div class="ometa">'+pos.blurb+'</div></div>';
-      b.onclick=()=>{ track('career_started'); STATE.path.push('P:'+pos.id); save(); render(); };
-      wrap.appendChild(b);
-    });
-    cells.appendChild(wrap);
-    document.getElementById('end').classList.remove('show');
-    appendTable();
+function renderChallenge(){
+  const box = $('challenge'), on = CH && CH.mode === STATE.mode && CH.date === STATE.puzzle.date;
+  box.style.display = on ? '' : 'none';
+  if(!on) return;
+  const unit = CH.mode === 'player' ? 'clue' : 'guess', old = CH.date === DAY ? '' : `Puzzle of ${shortDate(CH.date)}. `;
+  if(!STATE.done){
+    box.textContent = '⚔️ ' + old + (CH.score ? `A friend solved this in ${plural(CH.score, unit)}. Can you beat that?`
+      : 'A friend could not solve this one. Can you?');
     return;
   }
-
-  // who you are — one dense band: rating anchors left, identity centre, age/value right
-  const card=document.createElement('div'); card.className='band';
-  const curClub = c.rows.length ? c.rows[c.rows.length-1].club : s.club;
-  const curOvr  = Math.round(c.rows.length ? c.rows[c.rows.length-1].ovrEnd : 50);
-  const curVal  = c.rows.length ? c.rows[c.rows.length-1].value : 0.1;
-  const tierBg  = { t1:'#5b6570', t2:'#3f8fb9', t3:'#3fb950', t4:'#d8a23a', t5:'#e5734a' }[ovrTier(curOvr)];
-  card.innerHTML =
-    '<div class="bovr" style="background:'+tierBg+(ovrTier(curOvr)==='t1'?';color:#e6edf3':'')+'">'+
-      '<span class="bl">OVR</span><span class="bn">'+curOvr+'</span></div>'+
-    '<div class="bmid">'+
-      '<div class="btop"><span class="bname">'+s.surname+ratingDelta(c)+'</span>'+
-        '<span class="chip pos">#'+s.number+' '+s.pos+'</span></div>'+
-      '<div class="bchips"><span class="chip">'+natCode(s.nat)+'</span>'+
-        '<span class="bclub">'+curClub.name+'</span></div>'+
-    '</div>'+
-    '<div class="bright">'+
-      '<div class="bkv"><span class="k">AGE</span><span class="v">'+(c.rows.length? (16+2*c.rows.length) : 16)+'</span></div>'+
-      '<div class="bkv"><span class="k">VALUE</span><span class="v">'+money(curVal)+'</span></div>'+
-    '</div>';
-  cells.appendChild(card);
-
-  // ── the career so far: ONE ROW PER TWO-YEAR BLOCK ─────────────────────────────────────
-  // A reversal of the per-season table, and a deliberate one. Per season the table grew 68px
-  // every turn and finished at 814px on an 812px phone, so the picture of the life was the one
-  // thing you could never see whole. Per block it is a fixed slab: eleven rows from age 16 to 36,
-  // the played ones filled, the rest pre-printed empty, identical height at the first decision
-  // and at retirement. The years are not deleted - tap any played row and it opens into its two
-  // seasons, from the r.seasons array game.js already computes. ?rows=year restores the old
-  // grain for a side-by-side on a real phone; it is a review aid and comes out once Peter calls it.
-  if(c.rows.length){
-    const t = buildLedger(c, s);
-    window.__careerTable = t;
-  }
-
-  if(c.done || STATE.done){ appendTable(); STATE.done=true; showCareerEnd(c); return; }
-  document.getElementById('end').classList.remove('show');
-
-  // WHAT YOUR LAST DECISION DID — printed on the row your last decision created, not on a card
-  // floating above it. The standalone card was 91px plus 18px of margins and duplicated four
-  // facts (club, age range, apps, goals) that are already cells in that same row; its header line
-  // was verbatim the row it sat on. Now the .now row carries a .why strip and a minutes underline,
-  // for 27px instead of 109px, and "what happened" reads where it happened.
-
-  // an event interrupts the club decision and must be answered first
-  if(c.event){
-    const ev=c.event;
-    const box=document.createElement('div');
-    box.style.cssText='background:rgba(216,162,58,.08);border:1px solid rgba(216,162,58,.35);border-radius:12px;padding:13px;margin:14px 0';
-    box.innerHTML='<div style="font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold);font-weight:700">'+ev.family+'</div>'+
-      '<div style="font-weight:800;font-size:16px;margin-top:3px">'+ev.title+'</div>'+
-      '<div style="font-size:13px;color:var(--dim);margin-top:4px;line-height:1.45">'+
-        ev.body.replace('{club}', (c.rows.length?c.rows[c.rows.length-1].club.name:s.club.name)).replace('{name}', s.surname)+'</div>';
-    cells.appendChild(box);
-    const wrap=document.createElement('div'); wrap.style.cssText='display:flex;flex-direction:column;gap:8px';
-    ev.options.forEach((o,i)=>{
-      const b=document.createElement('button'); b.className='offer plain'+(ev.forced?' forced':''); b.type='button';
-      b.innerHTML='<div class="oclub" style="font-size:15px">'+o.label+'</div>'+
-        '<div class="ometa">'+(o.note||'')+'</div>';
-      b.onclick=()=>{ CAREER_ANIMATE=true; CAREER_OPEN=null; track('career_event_answered');
-        CAREER_REVEAL={ id:ev.id, opt:i }; STATE.path.push('E'+i); save(); render(); };
-      wrap.appendChild(b);
-    });
-    cells.appendChild(wrap);
-    appendTable();
-    return;
-  }
-
-  // Show how the gamble turned out, once, on the render straight after the tap.
-  if(CAREER_REVEAL && c.log && c.log.length){
-    const last = c.log[c.log.length-1];
-    const ev = EVENTS.find(e => e.id === CAREER_REVEAL.id);
-    if(ev && last.id === CAREER_REVEAL.id && last.key)
-      cells.appendChild(revealOutcome(ev, CAREER_REVEAL.opt, last.key, last.copy));
-    CAREER_REVEAL = null;
-  }
-
-  // THE LAST STRETCH. 68% of careers end before the eleventh block, and most of those ended on a
-  // roll the player never saw coming - you picked a club and the game simply told you it was over.
-  // This is the honest substitute for the reference game's chosen retirement, which we cannot
-  // build: every scoring component is monotone in blocks played and market value never enters the
-  // score, so "retire now" could never beat "play on" and would be a button nobody presses. You
-  // cannot choose the end, but you should be able to see it coming.
-  const stretch = c.rows.length ? isLastStretch(c.rows.length, c.rows[c.rows.length-1].ovrEnd,
-                                                c.peak, c.rows[c.rows.length-1].m) : null;
-  if(stretch){
-    const w=document.createElement('div');
-    w.style.cssText='display:flex;align-items:center;gap:7px;font-size:var(--t-xs);color:var(--down);'+
-      'background:rgba(229,115,74,.07);border:1px solid rgba(229,115,74,.22);border-radius:9px;'+
-      'padding:7px 10px;margin:10px 0 0';
-    w.innerHTML='<span aria-hidden="true">⏳</span><span>'+(
-      stretch.odds >= 1 ? 'This is the last one. However it goes, you finish here.'
-      : stretch.worn ? 'The legs have gone. This could well be your last contract.'
-      : 'You are near the end. Any of these could be your last contract.')+'</span>';
-    cells.appendChild(w);
-  }
-
-  // the decision
-  const head=document.createElement('div'); head.style.cssText='font-weight:700;margin:10px 0 6px;font-size:13px;color:var(--dim)';
-  head.textContent = c.rows.length ? 'Age '+(16+2*c.rows.length)+' — what next?' : 'You are 16, in the academy at '+s.club.name+'. What now?';
-  cells.appendChild(head);
-  const wrap=document.createElement('div'); wrap.style.cssText='display:flex;flex-direction:column;gap:8px';
-  c.offers.forEach((o,i)=>{
-    const b=document.createElement('button'); b.className='offer'; b.type='button';
-    b.innerHTML=monogram(o.club)+
-      '<div class="obody">'+
-        '<div class="oclub">'+(o.status==='stay'?'Stay at ':'')+o.club.name+(o.loan?' <span style="color:var(--dim);font-weight:500">(loan)</span>':'')+'</div>'+
-        '<div class="ometa">'+o.club.league+(o.club.tier===2?' · 2nd tier':'')+
-          ' · <span class="stars">'+stars(o.club.prestige)+'</span> · '+(STATUS_LABEL[o.status]||'')+'</div>'+
-      '</div>';
-    b.onclick=()=>{ CAREER_ANIMATE=true; CAREER_OPEN=null; STATE.path.push(c.rows.length+'ABC'[i]); save(); render(); };
-    wrap.appendChild(b);
-  });
-  cells.appendChild(wrap);
-  // The table goes LAST: it grows by two rows every turn, so keeping it above the decision
-  // pushed the thing you actually have to tap further off-screen with every choice.
-  appendTable();
+  const me = myScore();
+  box.textContent = '⚔️ ' + (me && (!CH.score || me < CH.score) ? 'You beat your friend' : me === CH.score ? 'Level with your friend' : 'Your friend wins this one')
+    + ` · you: ${me ? plural(me, unit) : 'not solved'}, friend: ${CH.score ? plural(CH.score, unit) : 'not solved'}`;
 }
-
-// Transfermarkt's own convention: a market value is never written in full digits — it is
-// €14.20m or €450k, symbol first, no thousands separators. Scale below €1m switches to k.
-const money = m => m >= 1 ? '€' + (m >= 100 ? m.toFixed(0) : m.toFixed(1)) + 'm'
-                          : '€' + Math.max(1, Math.round(m * 1000)) + 'k';
-
-const statBox = (label, v) => '<div style="min-width:74px;padding:0 8px"><div style="font-size:20px;font-weight:800">'+v+
-  '</div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim)">'+label+'</div></div>';
-
-// A small local history — the only thing in the game that accumulates across days. Kept to the
-// last 30 and stored as one compact array; it never leaves the device and needs no account.
-function archiveCareer(c, sc){
-  try{
-    const KEY='onze:careers';
-    const list=JSON.parse(localStorage.getItem(KEY)||'[]');
-    if(list.some(x=>x.d===todayStr())) return list;
-    // Stamp the rules the score was produced under. "Your last careers" prints these stored
-    // scores directly beneath today's freshly computed one, so a run scored under older balance
-    // must be able to say so rather than sit silently alongside as if comparable.
-    list.unshift({ d:todayStr(), n:c.start.surname, p:c.start.pos, club:c.start.club.name,
-                   s:sc.total, t:sc.tier, pk:sc.peakOvr, tr:sc.trophies, cp:sc.caps, sv:SIM_V });
-    const cut=list.slice(0,30);
-    localStorage.setItem(KEY, JSON.stringify(cut));
-    return cut;
-  }catch(e){ return []; }
-}
-
-// ── The career card ──────────────────────────────────────────────────────────────────────────
-// A drawn 1080x1350 PNG, not a text block. This is the artefact people actually post, and a
-// monospace paragraph loses to a designed card every time.
-//
-// Three rules learned the hard way about canvas text:
-//  • NO EMOJI. Emoji glyphs render at wildly different metrics per platform and silently blow up
-//    any measured layout. Everything on this card is drawn with shapes and letters.
-//  • Long club names must be fitted, not clipped — fitText shrinks until it fits its box.
-//  • letterSpacing is not reliably supported, so tracked text is drawn character by character.
-const CARD_W = 1080, CARD_H = 1350;
-
-function fitText(x, text, maxW, startPx, weight, family){
-  let px = startPx;
-  do { x.font = weight + ' ' + px + 'px ' + family; px -= 2; }
-  while(x.measureText(text).width > maxW && px > 12);
-  return x.measureText(text).width;
-}
-function tracked(x, text, cx, y, spacing, align){
-  const w = [...text].reduce((s,ch)=>s+x.measureText(ch).width,0) + spacing*(text.length-1);
-  let px = align==='center' ? cx - w/2 : cx;
-  for(const ch of text){ x.fillText(ch, px, y); px += x.measureText(ch).width + spacing; }
-  return w;
-}
-
-function careerCard(c, sc, road){
-  const F = '-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
-  const cv = document.createElement('canvas');
-  cv.width = CARD_W; cv.height = CARD_H;
-  const x = cv.getContext('2d');
-  const isGK = c.start.pos === 'GK';
-
-  // background: the same ramp as the app, so the card is recognisably ours
-  const bg = x.createLinearGradient(0, 0, 0, CARD_H);
-  bg.addColorStop(0, '#161b22'); bg.addColorStop(1, '#0d1117');
-  x.fillStyle = bg; x.fillRect(0, 0, CARD_W, CARD_H);
-  x.strokeStyle = '#1F242E'; x.lineWidth = 2;
-  x.strokeRect(1, 1, CARD_W-2, CARD_H-2);
-
-  const M = 72;                                  // margin
-  let y = 96;
-
-  // eyebrow
-  x.fillStyle = '#8b949e'; x.font = '700 26px ' + F; x.textBaseline = 'alphabetic';
-  tracked(x, 'ONZE CAREER', M, y, 5, 'left');
-  const d = new Date();
-  x.textAlign = 'right'; x.fillStyle = '#8b949e'; x.font = '600 26px ' + F;
-  x.fillText(d.getUTCDate() + ' ' + d.toLocaleString('en', { month: 'short', timeZone: 'UTC' }), CARD_W - M, y);
-  x.textAlign = 'left';
-
-  // name + context
-  y += 86;
-  x.fillStyle = '#e6edf3'; fitText(x, c.start.surname, CARD_W - M*2, 92, '800', F);
-  x.fillText(c.start.surname, M, y);
-  y += 44;
-  x.fillStyle = '#8b949e'; x.font = '600 30px ' + F;
-  x.fillText(c.start.pos + '  ·  #' + c.start.number + '  ·  ' + c.start.nat, M, y);
-
-  // score block. The 168px numeral ascends ~120px above its baseline, so this gap must clear the
-  // context line above it — at 108 the two collided.
-  y += 152;
-  const tierCol = sc.total >= 76 ? '#e5734a' : sc.total >= 68 ? '#d8a23a' : sc.total >= 58 ? '#3fb950' : sc.total >= 38 ? '#3f8fb9' : '#5b6570';
-  x.fillStyle = '#e6edf3'; x.font = '800 168px ' + F;
-  const sw = x.measureText(String(sc.total)).width;
-  x.fillText(String(sc.total), M, y);
-  x.fillStyle = '#8b949e'; x.font = '700 34px ' + F;
-  x.fillText('/100', M + sw + 14, y);
-  // tier pill
-  x.font = '800 30px ' + F;
-  const tw = [...sc.tier].reduce((s,ch)=>s+x.measureText(ch).width,0) + 4*(sc.tier.length-1);
-  const pillW = tw + 52, pillX = M + sw + 14, pillY = y - 96;
-  x.fillStyle = tierCol; roundRect(x, pillX, pillY, pillW, 52, 26); x.fill();
-  x.fillStyle = '#0b0f14';
-  tracked(x, sc.tier, pillX + pillW/2, pillY + 36, 4, 'center');
-
-  // rating curve — the shape of the life, drawn large
-  y += 54;
-  const pts = []; c.rows.forEach(r => (r.seasons||[r]).forEach(sn => pts.push(sn.ovr)));
-  if(pts.length > 2){
-    const gw = CARD_W - M*2, gh = 210, gy = y;
-    const lo = Math.min(...pts) - 2, hi = Math.max(...pts) + 2, span = Math.max(1, hi - lo);
-    const px = i => M + (i/(pts.length-1))*gw, py = v => gy + gh - ((v-lo)/span)*gh;
-    const peakI = pts.indexOf(Math.max(...pts));
-    const area = x.createLinearGradient(0, gy, 0, gy+gh);
-    area.addColorStop(0, 'rgba(63,185,80,.26)'); area.addColorStop(1, 'rgba(63,185,80,0)');
-    x.beginPath(); x.moveTo(px(0), py(pts[0]));
-    pts.forEach((v,i)=>x.lineTo(px(i), py(v)));
-    x.lineTo(px(pts.length-1), gy+gh); x.lineTo(M, gy+gh); x.closePath();
-    x.fillStyle = area; x.fill();
-    // rise in green, decline in orange — the same grammar as the app
-    const seg = (from, to, col) => { x.beginPath(); x.moveTo(px(from), py(pts[from]));
-      for(let i=from+1;i<=to;i++) x.lineTo(px(i), py(pts[i]));
-      x.strokeStyle = col; x.lineWidth = 6; x.lineJoin = 'round'; x.lineCap = 'round'; x.stroke(); };
-    if(peakI < pts.length-2){ seg(0, peakI, '#3fb950'); seg(peakI, pts.length-1, '#e5734a'); }
-    else seg(0, pts.length-1, '#3fb950');
-    x.beginPath(); x.arc(px(peakI), py(pts[peakI]), 11, 0, 7); x.fillStyle = '#e6edf3'; x.fill();
-    x.fillStyle = '#8b949e'; x.font = '700 24px ' + F;
-    x.fillText('PEAK ' + sc.peakOvr, px(peakI) - 40, py(pts[peakI]) - 26);
-    y += gh + 66;
-  } else y += 40;
-
-  // stat strip
-  const stats = [['APPS', sc.totalApps], [isGK?'CLEAN SHEETS':'GOALS', isGK?sc.cs:sc.goals],
-                 ['CAPS', sc.caps], ['TROPHIES', sc.trophies]];
-  const colW = (CARD_W - M*2) / stats.length;
-  stats.forEach(([lbl, v], i) => {
-    const cx = M + colW*i;
-    x.fillStyle = '#e6edf3'; x.font = '800 58px ' + F; x.fillText(String(v), cx, y);
-    x.fillStyle = '#8b949e'; x.font = '700 21px ' + F; tracked(x, lbl, cx, y + 32, 3, 'left');
-  });
-  y += 96;
-
-  // the PATH — proportional career band, each club a hue-hashed segment with its monogram.
-  // This is our answer to their crest row, and it carries information theirs does not: how LONG
-  // you were somewhere, drawn to scale.
-  const clubs = [];
-  c.rows.forEach(r => { const last = clubs[clubs.length-1];
-    if(last && last.club.name === r.club.name) last.n++; else clubs.push({ club: r.club, n: 1 }); });
-  const totalN = clubs.reduce((t,k)=>t+k.n, 0) || 1;
-  const bandY = y, bandH = 96, bandW = CARD_W - M*2;
-  let bx = M;
-  clubs.forEach((k, i) => {
-    const w = Math.max(46, (k.n/totalN) * bandW);
-    const h = clubHue(k.club.name);
-    const g = x.createLinearGradient(bx, bandY, bx, bandY+bandH);
-    g.addColorStop(0, 'hsl(' + h + ' 30% 40%)'); g.addColorStop(1, 'hsl(' + h + ' 36% 26%)');
-    x.fillStyle = g;
-    roundRect(x, bx, bandY, w - 6, bandH, 14); x.fill();
-    x.fillStyle = 'rgba(255,255,255,.94)'; x.font = '800 30px ' + F;
-    const mono = monoLetters(k.club.name);
-    const mw = x.measureText(mono).width;
-    if(w > 56) x.fillText(mono, bx + (w-6)/2 - mw/2, bandY + bandH/2 + 11);
-    bx += w;
-  });
-  x.fillStyle = '#8b949e'; x.font = '700 21px ' + F;
-  tracked(x, clubs.length + ' CLUBS  ·  RETIRED AT ' + c.retireAge, M, bandY + bandH + 40, 3, 'left');
-  y = bandY + bandH + 96;
-
-  // the hook — the road not taken, which nothing else in this genre can print
-  if(road && road.instead && road.instead !== '?'){
-    x.fillStyle = '#1C222C'; roundRect(x, M, y, CARD_W - M*2, 132, 18); x.fill();
-    x.fillStyle = road.delta > 0 ? '#3fb950' : '#8b949e';
-    x.fillRect(M, y, 5, 132);
-    x.fillStyle = '#8b949e'; x.font = '700 21px ' + F;
-    tracked(x, 'THE ROAD NOT TAKEN', M + 34, y + 42, 3, 'left');
-    x.fillStyle = '#e6edf3'; x.font = '600 29px ' + F;
-    const line = 'At ' + road.age + ', ' + road.instead + ' instead: ' + road.altScore + ' · ' + road.altTier;
-    fitText(x, line, CARD_W - M*2 - 68, 29, '600', F);
-    x.fillText(line, M + 34, y + 92);
-    y += 168;
-  }
-
-  // footer
-  x.fillStyle = '#8b949e'; x.font = '700 26px ' + F;
-  tracked(x, 'ONZEDAILY.COM', M, CARD_H - 62, 5, 'left');
-  x.textAlign = 'right'; x.fillStyle = '#3fb950'; x.font = '800 26px ' + F;
-  x.fillText('one club. one life. every day.', CARD_W - M, CARD_H - 62);
-  x.textAlign = 'left';
-  return cv;
-}
-function roundRect(x, X, Y, W, H, R){
-  x.beginPath();
-  x.moveTo(X+R, Y); x.arcTo(X+W, Y, X+W, Y+H, R); x.arcTo(X+W, Y+H, X, Y+H, R);
-  x.arcTo(X, Y+H, X, Y, R); x.arcTo(X, Y, X+W, Y, R); x.closePath();
-}
-
-function showCareerEnd(c){
-  track('career_finished');
-  const sc = c.score || scoreCareer(c);
-  const e=document.getElementById('end'); e.classList.add('show');
-  clearEnd();                       // a re-render must not stack a second card under the first
-  recordPlay();
-  const st=liveStreak(STREAK);
-  document.getElementById('endmsg').textContent = sc.total+' · '+sc.tier + (st>1?' · 🔥 '+st+'-day streak':'');
-  // Par: the only comparison we are allowed to make without a backend — a reproducible bot on the
-  // same start, not an invented population (C5). Computed for YOUR position so it is a fair bar.
-  let par=null; try{ par = parScore(CLUBS, todayStr(), EVENTS, c.start.pos).score; }catch(e){}
-  const rev=document.getElementById('reveal');
-  const isGK = c.start.pos==='GK';
-  const parLine = par===null ? '' :
-    '<div style="margin-top:6px;font-size:13px">'+
-      (sc.total>par ? '📈 <b style="color:var(--accent)">'+(sc.total-par)+' above par</b>'
-       : sc.total===par ? '➖ <b>level par</b>'
-       : '📉 <b>'+(par-sc.total)+' below par</b>')+
-      ' <span style="color:var(--dim)">· par for a '+c.start.pos+' today is '+par+'</span></div>';
-  rev.innerHTML='Retired at '+c.retireAge+' · peak rating <b>'+sc.peakOvr+'</b>'+parLine+
-    '<div class="sbreak" style="margin-top:8px"><span>Peak '+sc.peakPts+'/40</span><span>Longevity '+sc.lonPts+'/20</span>'+
-      '<span>Best club '+sc.clubPts+'/20</span><span>Honours '+sc.honPts+'/20</span></div>'+
-    // the career in numbers — what Copero gives you at the end, and what people actually compare
-    '<div style="display:flex;justify-content:center;gap:0;margin-top:14px;text-align:center;flex-wrap:wrap">'+
-      statBox('Apps', sc.totalApps)+
-      (isGK ? statBox('Clean sheets', sc.cs) : statBox('Goals', sc.goals)+statBox('Assists', sc.assists))+
-      statBox('Trophies', sc.trophies)+
-    '</div>'+
-    (sc.caps>0
-      ? '<div style="margin-top:12px;font-size:13px">🌍 <b>'+sc.caps+' caps</b> for '+c.start.nat+(sc.intGoals>0?' · '+sc.intGoals+' international goals':'')+'</div>'
-      : '<div style="margin-top:12px;font-size:12px;color:var(--dim)">Never capped by '+c.start.nat+'</div>');
-  // the trophy cabinet
-  if(c.honours && c.honours.length){
-    const byComp={}; c.honours.forEach(h=>{const k=h.comp; byComp[k]=byComp[k]||{n:0,clubs:new Set()}; byComp[k].n++; byComp[k].clubs.add(h.club);});
-    rev.innerHTML += '<div style="margin-top:14px;text-align:left">'+
-      '<div style="font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:6px">Trophy cabinet</div>'+
-      Object.entries(byComp).map(([comp,v])=>'<div style="font-size:13px;padding:3px 0">🏆 <b>'+comp+'</b>'+(v.n>1?' ×'+v.n:'')+
-        ' <span style="color:var(--dim)">· '+[...v.clubs].join(', ')+'</span></div>').join('')+'</div>';
-  } else {
-    rev.innerHTML += '<div style="margin-top:12px;font-size:12px;color:var(--dim)">🏆 Empty trophy cabinet</div>';
-  }
-  if(c.tags && c.tags.length){
-    rev.innerHTML += '<div style="margin-top:8px">'+c.tags.map(t=>'<span class="badge" style="margin:0 3px">'+t+'</span>').join('')+'</div>';
-  }
-  // What the SHAPE of the career earned, as opposed to what an event choice awarded. These are
-  // the reason to play a different way rather than simply chase a bigger number: you cannot take
-  // "One-club man" and "Passport full" on the same run.
-  const badges = careerBadges(c);
-  if(badges.length){
-    rev.innerHTML += '<div style="margin-top:14px;text-align:left">'+
-      '<div style="font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:7px">Career badges</div>'+
-      '<div style="display:flex;flex-wrap:wrap;gap:6px">'+
-      badges.map(b=>'<span style="display:inline-flex;flex-direction:column;gap:1px;background:var(--panel2);'+
-        'border:1px solid var(--line);border-radius:9px;padding:6px 9px;text-align:left">'+
-        '<b style="font-size:12px">'+b.label+'</b>'+
-        '<span style="font-size:10px;color:var(--dim)">'+b.desc+'</span></span>').join('')+'</div></div>';
-  }
-  if(c.log && c.log.length){
-    rev.innerHTML += '<div style="margin-top:12px;text-align:left;font-size:12px;line-height:1.55">'+
-      c.log.map(l=>'<div style="padding:4px 0;border-top:1px solid var(--line)"><b style="color:var(--txt)">'+(18+2*l.k)+'</b> '+l.copy+'</div>').join('')+'</div>';
-  }
-  rev.style.display='block';
-  // THE ROAD NOT TAKEN — the single decision that mattered most, replayed exactly. Only possible
-  // because a career is a pure function of its decision path; a stateful sim cannot do this.
-  try{
-    const rd = roadNotTaken(CLUBS, todayStr(), STATE.path, EVENTS, CAREER_PACE);
-    if(rd && Math.abs(rd.delta) >= 4 && rd.instead && rd.instead !== '?'){
-      const better = rd.delta > 0;
-      rev.innerHTML += '<div style="margin-top:16px;padding:12px;border-radius:11px;text-align:left;'+
-        'background:rgba(63,185,80,.07);border:1px solid rgba(63,185,80,.28)">'+
-        '<div style="font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);font-weight:700">The road not taken</div>'+
-        '<div style="font-size:13px;line-height:1.5;margin-top:5px">At <b>'+rd.age+'</b> you chose <b>'+rd.took+'</b>.<br>'+
-        'Had you gone to <b>'+rd.instead+'</b> instead, you would have retired '+
-        '<b style="color:'+(better?'var(--accent)':'var(--txt)')+'">'+rd.altScore+' · '+rd.altTier+'</b>'+
-        ' <span style="color:var(--dim)">('+(better?'+':'')+rd.delta+')</span>.</div>'+
-        '<div style="font-size:11px;color:var(--dim);margin-top:6px">'+
-        (better ? 'The one that got away.' : 'You chose well.')+'</div></div>';
-    }
-  }catch(e){}
-  document.getElementById('sharetext').textContent = careerShare(c, sc);
-
-  // Render the card, show it scaled, and pre-bake the PNG so the share tap is instant. Safari
-  // will not accept a file created inside an async gap after a user gesture, so the Blob must
-  // exist BEFORE the button is pressed.
-  try{
-    const rd2 = (typeof roadNotTaken==='function')
-      ? roadNotTaken(CLUBS, todayStr(), STATE.path, EVENTS, CAREER_PACE) : null;
-    const cv = careerCard(c, sc, rd2);
-    const host = document.createElement('div'); host.className='cardwrap';
-    cv.className='cardimg'; host.appendChild(cv);
-    const bar = document.createElement('div'); bar.className='cardbar';
-    const shareBtn = document.createElement('button'); shareBtn.className='share'; shareBtn.textContent='Share card';
-    const dlBtn = document.createElement('button'); dlBtn.className='share ghostbtn'; dlBtn.textContent='Save image';
-    bar.appendChild(shareBtn); bar.appendChild(dlBtn); host.appendChild(bar);
-    rev.parentNode.insertBefore(host, rev.nextSibling);
-
-    let blob=null;
-    cv.toBlob(b=>{ blob=b; }, 'image/png');
-    const filename = 'onze-career-' + todayStr() + '.png';
-    shareBtn.onclick = async () => {
-      track('share_card');
-      const file = blob ? new File([blob], filename, { type:'image/png' }) : null;
-      if(file && navigator.canShare && navigator.canShare({ files:[file] })){
-        try{ await navigator.share({ files:[file], text: careerShare(c, sc) }); return; }
-        catch(e){ if(e && e.name==='AbortError') return; }
-      }
-      dlBtn.click();                                  // no file sharing: fall back to a download
-    };
-    dlBtn.onclick = () => {
-      if(!blob){ toast('Card still rendering…'); return; }
-      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
-      toast('Card saved');
-    };
-  }catch(e){}
-
-  // past careers
-  const past = archiveCareer(c, sc).slice(1, 6);
-  if(past.length){
-    rev.innerHTML += '<div style="margin-top:16px;text-align:left">'+
-      '<div style="font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:6px">Your last careers</div>'+
-      past.map(x=>'<div style="display:flex;gap:8px;font-size:12px;padding:3px 0;border-top:1px solid var(--line)">'+
-        '<span style="color:var(--dim);width:52px">'+x.d.slice(5)+'</span>'+
-        '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+x.n+' ('+x.p+') · '+x.club+'</span>'+
-        '<span style="font-weight:700"'+(x.sv&&x.sv!==SIM_V?' title="scored under earlier balance"':'')+'>'+
-          x.s+(x.sv&&x.sv!==SIM_V?'<span style="color:var(--dim);font-weight:400">*</span>':'')+
-        '</span></div>').join('')+'</div>';
-  }
-}
-
-function careerShare(c, sc){
-  const d=new Date(); const dd=d.getUTCDate()+' '+d.toLocaleString('en',{month:'short',timeZone:'UTC'});
-  const st=liveStreak(STREAK), stag=st>1?' · 🔥 '+st+'d':'';
-  // Spoiler-free by construction: a career path reveals the sharer's own decisions, never the
-  // day's answer — so unlike the puzzle modes there is nothing to hide.
-  const path=sharePath(c.rows, 5);
-  const bg = careerBadges(c);
-  const tag = ((c.tags&&c.tags.length) || bg.length)
-    ? '\n'+[...bg.slice(0,1).map(b=>b.label), ...(c.tags||[]).slice(0,2)].join(' · ') : '';
-  const isGK=c.start.pos==='GK';
-  const line = isGK ? sc.totalApps+' apps · '+sc.cs+' cs' : sc.totalApps+' apps · '+sc.goals+'⚽ '+sc.assists+'🅰';
-  const honLine = (sc.trophies?'🏆 '+sc.trophies:'') + (sc.caps?(sc.trophies?' · ':'')+'🌍 '+sc.caps+' caps':'');
-  let parTag=''; try{ const pv=parScore(CLUBS, todayStr(), EVENTS, c.start.pos).score;
-    parTag = sc.total>pv ? ' (+'+(sc.total-pv)+' vs par)' : sc.total<pv ? ' ('+(sc.total-pv)+' vs par)' : ' (par)'; }catch(e){}
-  return '🎽 Onze Career — '+dd+'\n'+c.start.surname+' ('+c.start.pos+') · started at '+c.start.club.name+tag+
-    '\n'+sc.total+'/100'+parTag+' · '+sc.tier+' · peak '+sc.peakOvr+stag+
-    '\n'+line+(honLine?'\n'+honLine:'')+'\n'+path+'\nhttps://onzedaily.com/?m=career';
-}
-
-function renderPips(){
-  const pips=document.getElementById('pips'); pips.innerHTML='';
-  STATE.guesses.forEach(g=>{const p=document.createElement('div');p.className='pip '+(g.hit?'hit':'miss');pips.appendChild(p);});
-  for(let i=STATE.guesses.length;i<MAX_GUESSES;i++){const p=document.createElement('div');p.className='pip';pips.appendChild(p);}
-  const input=document.getElementById('guess'); input.disabled=STATE.done;
-  if(STATE.done) showEnd(); else { clearEnd(); document.getElementById('end').classList.remove('show'); }
-}
-
-function render(){ if(STATE.mode==='link') renderLink(); else if(STATE.mode==='grid') renderGrid(); else if(STATE.mode==='player') renderPlayer(); else if(STATE.mode==='career') renderCareer(); else renderSquad(); }
-
 function renderPlayer(){
-  const p=STATE.puzzle, cellsEl=document.getElementById('cells'); cellsEl.innerHTML='';
-  if(p.label){
-    // Legends Sunday: a weekly ritual, and itself a hint — today's answer is one of the greats.
-    const b=document.createElement('div');
-    b.style.cssText='text-align:center;font-size:var(--t-xs);font-weight:800;letter-spacing:.12em;'+
-      'text-transform:uppercase;color:var(--gold);background:rgba(216,162,58,.08);'+
-      'border:1px solid rgba(216,162,58,.3);border-radius:10px;padding:8px 10px;margin:0 0 10px';
-    b.textContent='🏛️ '+p.label+' · one of the greats';
-    cellsEl.appendChild(b);
-  }
-  p.clues.forEach((clue,i)=>{
-    const open = i<STATE.shown || STATE.done;
-    const el=document.createElement('div'); el.className='cell'+(open?'':'');
-    el.innerHTML=`<div class="num">${i+1}</div>
-      <div class="info"><div class="clue" style="${open?'':'color:var(--dim)'}">${open?clue:'🔒 guess to reveal'}</div></div>`;
-    cellsEl.appendChild(el);
+  const p = STATE.puzzle, n = p.clues.length, g = STATE.guesses.length;
+  // Legends Sunday: a weekly ritual, and itself a hint. Today's answer is one of the greats.
+  if(p.label) $('cells').append(el('legend', '🏛️ ' + p.label + ' · one of the greats'));
+  p.clues.forEach((clue, i) => {
+    const open = i < STATE.shown || STATE.done;
+    $('cells').append(el('cell', `<div class="num">${i + 1}</div><div class="info"><div class="clue${open ? '' : ' shut'}">${open ? clue : '🔒 guess to reveal'}</div></div>`));
   });
-  document.getElementById('hint').style.display='none';
-  document.getElementById('pips').innerHTML='';
-  const n=p.clues.length, g=STATE.guesses.length;
-  document.getElementById('left').textContent = STATE.done
-    ? (STATE.win?`solved in ${STATE.shown} clue${STATE.shown===1?'':'s'}`:'revealed')
-    : `Clue ${Math.min(STATE.shown,n)}/${n} · ${g} guess${g===1?'':'es'}`;
-  const input=document.getElementById('guess'); input.disabled=STATE.done;
-  if(STATE.done) showEnd(); else { clearEnd(); document.getElementById('end').classList.remove('show'); }
+  $('pips').replaceChildren();
+  $('left').textContent = STATE.done ? (STATE.win ? 'solved in ' + plural(STATE.shown, 'clue') : 'revealed')
+    : `Clue ${Math.min(STATE.shown, n)}/${n} · ${plural(g, 'guess')}`;
 }
-
 function renderSquad(){
-  const cellsEl=document.getElementById('cells'); cellsEl.innerHTML='';
-  STATE.puzzle.cells.forEach((c,i)=>{
-    const solved=STATE.solved[i];
-    const el=document.createElement('div'); el.className='cell'+(solved?' solved':'');
-    el.innerHTML=`<div class="num">${i+1}</div>
-      <div class="info">
-        <div class="club">${c.club.name}</div>
-        <div class="meta"><span class="badge">${c.season}</span> &nbsp;${c.club.league==='Other'?'':c.club.league}</div>
-      </div>
-      ${solved?`<div class="ans">${solved}</div>`:''}
-      <div class="mark">${solved?'✅':'⬜'}</div>`;
-    cellsEl.appendChild(el);
+  STATE.puzzle.cells.forEach((c, i) => {
+    const s = STATE.solved[i];
+    $('cells').append(el('cell' + (s ? ' solved' : ''), `<div class="num">${i + 1}</div>
+      <div class="info"><div class="club">${c.club.name}</div>
+        <div class="meta"><span class="badge">${c.season}</span> &nbsp;${c.club.league === 'Other' ? '' : c.club.league}</div></div>
+      ${s ? `<div class="ans">${s}</div>` : ''}<div class="mark">${s ? '✅' : '⬜'}</div>`));
   });
-  const solvedN=STATE.solved.filter(Boolean).length;
-  document.getElementById('left').textContent=`${solvedN}/5 clubs · ${MAX_GUESSES-STATE.guesses.length} guesses left`;
-  renderPips();
+  $('left').textContent = `${STATE.solved.filter(Boolean).length}/5 clubs · ${plural(MAX_GUESSES - STATE.guesses.length, 'guess')} left`;
+  $('pips').replaceChildren(...Array.from({ length:MAX_GUESSES }, (_, i) => {
+    const g = STATE.guesses[i]; return el('pip' + (g ? (g.hit ? ' hit' : ' miss') : ''));
+  }));
 }
 
-// all players who played for every club in the current link puzzle, most famous first (cached)
-function validAnswers(){
-  const p=STATE.puzzle;
-  if(p._answers) return p._answers;
-  const req=p.reqIds, out=[];
-  for(const d in PLAYERS){ if(req.every(c=>PLAYERS[d].clubs.has(c))) out.push(d); }
-  out.sort((a,b)=>((DATA.playerInfo[b]?.o||0)-(DATA.playerInfo[a]?.o||0)));
-  return p._answers=out;
-}
-
-function renderLink(){
-  const cellsEl=document.getElementById('cells'); cellsEl.innerHTML='';
-  STATE.puzzle.clubs.forEach(club=>{
-    const el=document.createElement('div'); el.className='cell';
-    el.innerHTML=`<div class="num">🔗</div>
-      <div class="info">
-        <div class="club">${club.name}</div>
-        <div class="meta">${club.league==='Other'?'':club.league}</div>
-      </div>`;
-    cellsEl.appendChild(el);
-  });
-  const a=STATE.answer;
-  const ans=document.createElement('div'); ans.className='cell'+(a?' solved':'');
-  ans.style.marginTop='4px';
-  ans.innerHTML=`<div class="num">?</div>
-    <div class="info"><div class="club" style="${a?'':'color:var(--dim);font-weight:500'}">${a?'Linked by':'Who played for all of these?'}</div></div>
-    ${a?`<div class="ans">${a}</div>`:''}
-    <div class="mark">${a?'✅':'⬜'}</div>`;
-  cellsEl.appendChild(ans);
-  document.getElementById('left').textContent=`${a?'solved':STATE.puzzle.clubs.length+' clubs'} · ${MAX_GUESSES-STATE.guesses.length} guesses left`;
-  // hint after 3 misses: position and/or nationality of a famous valid connector
-  const hintEl=document.getElementById('hint');
-  if(!STATE.done && STATE.guesses.length>=3){
-    const info=DATA.playerInfo[validAnswers()[0]]||{};
-    const bits=[]; if(info.pos)bits.push(info.pos); if(info.nat)bits.push('from '+info.nat);
-    hintEl.textContent='💡 Hint — one answer is a '+(bits.join(' ')||'top-5 player');
-    hintEl.style.display='block';
-  } else { hintEl.style.display='none'; }
-  renderPips();
-}
-
-function ghead(text, on){const d=document.createElement('div');d.className='ghead'+(on?'':' corner');d.textContent=text;return d;}
-function renderGrid(){
-  const cellsEl=document.getElementById('cells'); cellsEl.innerHTML='';
-  const p=STATE.puzzle;
-  const wrap=document.createElement('div'); wrap.className='grid';
-  wrap.appendChild(ghead('', false));                       // corner
-  p.cols.forEach(c=>wrap.appendChild(ghead(c.name, true))); // column clubs
-  p.rows.forEach((rc,r)=>{
-    wrap.appendChild(ghead(rc.name, true));                 // row club
-    for(let c=0;c<3;c++){
-      const idx=r*3+c, val=STATE.cells[idx];
-      const cell=document.createElement('div');
-      cell.className='gcell'+(val?' solved':'')+(STATE.active===idx&&!val&&!STATE.done?' active':'');
-      const rr=STATE.rarity&&STATE.rarity[idx];
-      cell.innerHTML=val?`<span class="gname">${val}</span>${rr!=null?`<span class="grar">rarity ${rr}</span>`:''}`:(STATE.done?'<span class="gx">✕</span>':'');
-      if(!val&&!STATE.done) cell.onclick=()=>{STATE.active=idx;render();document.getElementById('guess').focus();};
-      wrap.appendChild(cell);
-    }
-  });
-  cellsEl.appendChild(wrap);
-  const filled=STATE.cells.filter(Boolean).length;
-  document.getElementById('hint').style.display='none';
-  document.getElementById('pips').innerHTML='';
-  document.getElementById('left').textContent=`${filled}/9 cells · ${GRID_GUESSES-STATE.guesses.length} guesses left`;
-  const input=document.getElementById('guess'); input.disabled=STATE.done;
-  input.placeholder = STATE.active==null ? 'Type a player — it lands in the right cell…'
-    : `${p.rows[Math.floor(STATE.active/3)].name} × ${p.cols[STATE.active%3].name}…`;
-  if(STATE.done) showEnd(); else { clearEnd(); document.getElementById('end').classList.remove('show'); }
-}
-
-// cellRarity (the proxy grid-rarity score) now lives in ./game.js. gridRarity() stays here
-// because it reads the live STATE (the per-cell scores already stored for the solved board).
-function gridRarity(){
-  const rs=(STATE.rarity||[]).filter((v,i)=>STATE.cells[i]&&v!=null);
-  return rs.length?Math.round(rs.reduce((a,b)=>a+b,0)/rs.length):0;
-}
-
-function submitGuess(raw){ if(STATE.mode==='link') return submitLink(raw); if(STATE.mode==='grid') return submitGrid(raw); if(STATE.mode==='player') return submitPlayer(raw); return submitSquad(raw); }
-
-// Final-day only (World Cup skin on): guessing any Ronaldo gets a cheeky rebuke — no clue burned, no guess spent.
-const RONALDO_KEYS = new Set(
-  ['Cristiano Ronaldo','Ronaldo','Cristiano','CR7','Cristiano Ronaldo dos Santos Aveiro'].map(matchKey)
-);
-function submitPlayer(raw){
-  if(STATE.done) return;
-  const g=matchKey(raw); if(!g) return;
-  if(document.body.classList.contains('wc') && RONALDO_KEYS.has(g) && !answerKeys(STATE.puzzle.answer).has(g)){
-    document.getElementById('guess').value=''; hideSugg();
-    toast('🐐 No — definitely NOT the GOAT');
-    return;
-  }
-  const ok=answerKeys(STATE.puzzle.answer).has(g);
-  STATE.guesses.push({hit:ok});
-  document.getElementById('guess').value=''; hideSugg();
-  if(ok){ STATE.win=true; STATE.done=true; toast('🏆 '+STATE.puzzle.answer+' — in '+STATE.shown+' clue'+(STATE.shown===1?'':'s')); }
-  else if(STATE.shown<STATE.puzzle.clues.length){ STATE.shown++; toast('❌ Not '+raw+' — new clue'); }
-  else { STATE.done=true; toast('❌ It was '+STATE.puzzle.answer); }
+// ── Guessing ─────────────────────────────────────────────────────────────────────────────────
+function submitGuess(raw){
+  const g = matchKey(raw);
+  if(!STATE || STATE.done || !g) return;
+  $('guess').value = ''; hideSugg();
+  track(STATE.mode + '-first-guess');
+  if(STATE.mode === 'player') guessPlayer(raw, g); else guessSquad(g);
+  if(STATE.done) track(STATE.mode + (isWin() ? '-won' : '-lost'));
   save(); render();
 }
-
-function submitGrid(raw){
-  if(STATE.done) return;
-  const g=matchKey(raw); if(!g) return;
-  // Auto-place: just type a name. Find every open cell that any player matching the typed
-  // name satisfies, then drop them into the right one — no need to tap a cell first.
-  // (A tapped cell is still honoured as a tie-breaker when the player fits more than one.)
-  const fitByCell={};                         // cell idx -> display name of a player who fits it
-  let known=false;
-  for(const d in PLAYERS){
-    const pl=PLAYERS[d]; if(!pl.keys.has(g)) continue;
-    known=true;
-    for(let idx=0;idx<9;idx++){
-      if(STATE.cells[idx]||fitByCell[idx]!=null) continue;
-      const r=Math.floor(idx/3), c=idx%3;
-      if(pl.clubs.has(STATE.puzzle.rowIds[r]) && pl.clubs.has(STATE.puzzle.colIds[c])) fitByCell[idx]=d;
-    }
-  }
-  const fits=Object.keys(fitByCell).map(Number);
-  let target=-1;
-  if(fits.length) target = (STATE.active!=null && fitByCell[STATE.active]!=null) ? STATE.active : fits[0];
-  STATE.guesses.push({hit:target>=0});
-  document.getElementById('guess').value=''; hideSugg();
-  if(target>=0){
-    const name=fitByCell[target]; STATE.cells[target]=name; STATE.active=null;
-    const r=Math.floor(target/3), c=target%3;
-    const rr=cellRarity(DATA, PLAYERS, STATE.puzzle.rowIds[r], STATE.puzzle.colIds[c], name);
-    (STATE.rarity||(STATE.rarity=Array(9).fill(null)))[target]=rr;
-    toast(`✅ ${name} · rarity ${rr}${rr>=70?' 🔥':''}`);
-  }
-  else if(known) toast(`❌ Doesn't fit an open cell`);
-  else toast('❌ Unknown player');
-  const filled=STATE.cells.filter(Boolean).length;
-  if(filled===9){ STATE.done=true; toast('🏆 Full grid! '+STATE.guesses.length+'/'+GRID_GUESSES); }
-  else if(STATE.guesses.length>=GRID_GUESSES) STATE.done=true;
-  save(); render();
+function guessPlayer(raw, g){
+  const p = STATE.puzzle, ok = answerKeys(p.answer).has(g);
+  STATE.guesses.push({ hit:ok });
+  if(ok){ STATE.win = STATE.done = true; toast('🏆 ' + p.answer + ' — in ' + plural(STATE.shown, 'clue')); }
+  else if(STATE.shown < p.clues.length){ STATE.shown++; toast('❌ Not ' + raw + ' — new clue'); }
+  else { STATE.done = true; toast('❌ It was ' + p.answer); }
 }
-
-function submitSquad(raw){
-  if(STATE.done) return;
-  const g=matchKey(raw); if(!g) return;
-  let hit=false; const newly=[];
-  STATE.puzzle.cells.forEach((c,i)=>{
-    if(STATE.solved[i]) return;
-    if(c.keys.has(g)){
-      const pl=c.players.find(p=>p.k.includes(g));
-      STATE.solved[i]=pl?pl.d:raw; hit=true; newly.push(i);
-    }
+function guessSquad(g){
+  let hits = 0;
+  STATE.puzzle.cells.forEach((c, i) => {
+    if(STATE.solved[i] || !c.keys.has(g)) return;
+    STATE.solved[i] = c.players.find(p => p.k.includes(g)).d; hits++;
   });
-  STATE.guesses.push({hit});
-  document.getElementById('guess').value='';
-  hideSugg();
-  const solvedN=STATE.solved.filter(Boolean).length;
-  if(solvedN===5){STATE.done=true; toast('🏆 All five! '+STATE.guesses.length+'/'+MAX_GUESSES);}
-  else if(STATE.guesses.length>=MAX_GUESSES){STATE.done=true;}
-  else if(hit){toast(newly.length>1?`Nice — covered ${newly.length} clubs!`:'✅ Got one!');}
-  else {toast('❌ Not in any of these squads');}
-  save(); render();
+  STATE.guesses.push({ hit:hits > 0 });
+  if(isWin()){ STATE.done = true; toast('🏆 All five! ' + STATE.guesses.length + '/' + MAX_GUESSES); }
+  else if(STATE.guesses.length >= MAX_GUESSES) STATE.done = true;
+  else toast(hits > 1 ? `Nice — covered ${hits} clubs!` : hits ? '✅ Got one!' : '❌ Not in any of these squads');
 }
 
-function submitLink(raw){
-  if(STATE.done) return;
-  const g=matchKey(raw); if(!g) return;
-  const req=STATE.puzzle.reqIds;
-  let found=null;
-  for(const d in PLAYERS){ const pl=PLAYERS[d];
-    if(pl.keys.has(g) && req.every(c=>pl.clubs.has(c))){ found=d; break; } }
-  STATE.guesses.push({hit:!!found});
-  document.getElementById('guess').value='';
-  hideSugg();
-  if(found){STATE.answer=found; STATE.done=true; toast('🏆 '+found+' — '+STATE.guesses.length+'/'+MAX_GUESSES);}
-  else if(STATE.guesses.length>=MAX_GUESSES){STATE.done=true;}
-  else {toast('❌ Not a player who links all of them');}
-  save(); render();
-}
-
-// deep link back into the mode the player just played (one config now — no difficulty/league to carry).
-// Full https:// so chat apps render a rich preview card instead of dead plain text.
-function shareUrl(){
-  if(STATE.mode==='career') return 'https://onzedaily.com/?m=career';
-  return STATE.mode==='player' ? 'https://onzedaily.com/?m=player' : 'https://onzedaily.com';
-}
+// ── Result, sharing and what comes next ──────────────────────────────────────────────────────
 function shareText(){
-  if(STATE.mode==='career'){ const c=simulateCareer(CLUBS, todayStr(), STATE.path, EVENTS, CAREER_PACE); return careerShare(c, c.score||scoreCareer(c)); }
-  const dmap={easy:'🟢',medium:'🟡',hard:'🔴'};
-  const row=STATE.guesses.map(g=>g.hit?'🟩':'🟥').join('');
-  const d=new Date(); const dd=d.getUTCDate()+' '+d.toLocaleString('en',{month:'short',timeZone:'UTC'});
-  const url=shareUrl();
-  const st=liveStreak(STREAK), stag=st>1?` · 🔥 ${st}d`:'';
-  if(STATE.mode==='player'){
-    const sq=STATE.guesses.map(g=>g.hit?'🟩':'🟥').join('');
-    const score=STATE.win?`in ${STATE.shown} clue${STATE.shown===1?'':'s'}`:'X';
-    return `🕵️ Onze Mystery — ${dd}${STATE.puzzle.label?' · 🏛️ '+STATE.puzzle.label:''}\n${sq}\nGuessed ${score}${stag}\n${url}`;
-  }
-  if(STATE.mode==='link'){
-    const won=!!STATE.answer; const score=won?STATE.guesses.length+'/'+MAX_GUESSES:'X/'+MAX_GUESSES;
-    return `🔗 Onze Link ${dmap[STATE.diff]||''} — ${dd}\n${row}\n${score} · linked ${STATE.puzzle.clubs.length} clubs\n${url}`;
-  }
-  if(STATE.mode==='grid'){
-    const filled=STATE.cells.filter(Boolean).length;
-    let g=''; for(let r=0;r<3;r++){ for(let c=0;c<3;c++) g+=STATE.cells[r*3+c]?'🟩':'⬜'; g+='\n'; }
-    const rar=gridRarity();
-    return `▦ Onze Grid ${dmap[STATE.diff]||''} — ${dd}\n${g}${filled}/9 in ${STATE.guesses.length} guesses · rarity ${rar} 🧠${stag}\n${url}`;
-  }
-  const solvedN=STATE.solved.filter(Boolean).length;
-  const score=solvedN===5?STATE.guesses.length+'/'+MAX_GUESSES:'X/'+MAX_GUESSES;
-  return `⚽ Onze — ${dd}\n${row}\n${score} · ${solvedN}/5 clubs${stag}\n${url}`;
+  const p = STATE.puzzle, win = isWin(), row = STATE.guesses.map(g => g.hit ? '🟩' : '🟥').join('');
+  const st = liveStreak(STREAK), streak = st > 1 && p.date === DAY ? ` · 🔥 ${st}d` : '';
+  // the link opens this same puzzle, with the score to beat
+  const url = 'https://onzedaily.com/?c=' + challengeCode(STATE.mode, p.date, myScore());
+  const call = win ? 'Beat me:' : 'Can you?';
+  if(STATE.mode === 'player')
+    return `🕵️ Onze Mystery — ${shortDate(p.date)}${p.label ? ' · 🏛️ ' + p.label : ''}\n${row}\nGuessed ${win ? 'in ' + plural(STATE.shown, 'clue') : 'X'}${streak}\n${call} ${url}`;
+  return `⚽ Onze — ${shortDate(p.date)}\n${row}\n${win ? STATE.guesses.length : 'X'}/${MAX_GUESSES} · ${STATE.solved.filter(Boolean).length}/5 clubs${streak}\n${call} ${url}`;
 }
-// robust cross-platform share: native share sheet (mobile) -> async clipboard -> legacy execCommand
 function legacyCopy(text){
   try{
-    const ta=document.createElement('textarea');
-    ta.value=text; ta.setAttribute('readonly',''); ta.contentEditable='true';
-    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.focus(); ta.select();
-    try{ ta.setSelectionRange(0, text.length); }catch(e){}
-    const ok=document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+    document.body.appendChild(ta); ta.focus(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
   }catch(e){ return false; }
 }
-// Share sheet ONLY on real touch devices. Desktop Chrome/Edge/Safari also expose navigator.share,
-// but there it opens a confusing OS dialog instead of copying — users reported share as "broken"
-// on PC. maxTouchPoints also catches iPads that masquerade as macOS in the user agent.
+// Share sheet ONLY on real touch devices. Desktop browsers also expose navigator.share, but there it
+// opens a confusing OS dialog instead of copying. maxTouchPoints also catches iPads posing as macOS.
 const MOBILE_SHARE = !!navigator.share && (navigator.maxTouchPoints > 0 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
 async function shareResult(){
-  track('share_'+(STATE.mode||'x'));
-  const text=shareText();
-  // Native share sheet first (mobile) — collapses copy→switch app→paste into one tap,
-  // which is where football banter actually spreads (WhatsApp/iMessage group chats).
+  track(STATE.mode + '-share');
+  const text = shareText();
   if(MOBILE_SHARE){
-    try{ await navigator.share({text}); return; }
-    catch(e){ if(e && e.name==='AbortError') return;   // user dismissed the sheet — don't fall through to a false "copied" toast
-      /* real share failure (e.g. NotAllowedError) — fall through to clipboard */ }
+    try{ await navigator.share({ text }); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }      // dismissed: no false "copied" toast. Else fall through.
   }
   try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(text); toast('Copied to clipboard!'); return;
-    }
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); toast('Copied to clipboard!'); return; }
   }catch(e){}
   toast(legacyCopy(text) ? 'Copied to clipboard!' : 'Copy failed — long-press to copy');
 }
-// #end is shared by all four modes, and the career share card is inserted as a SIBLING of
-// #reveal rather than inside it — so rewriting #reveal.innerHTML never removed it. Finish a
-// career, switch to Mystery player, solve that, and the career card was still sitting under the
-// answer. Anything appended beside #reveal has to be cleared by whoever renders next.
-function clearEnd(){
-  document.querySelectorAll('#end .cardwrap').forEach(n => n.remove());
+// the first of today's puzzles still open: the same mode first (after an old challenge), then the other
+function nextMode(){
+  const other = STATE.mode === 'squad' ? 'player' : 'squad';
+  return [STATE.mode, other].find(m => !(m === STATE.mode && STATE.puzzle.date === DAY) && !readSave(m, DAY).done);
+}
+function untilMidnight(){
+  const m = Math.ceil((864e5 - Date.now() % 864e5) / 6e4), h = Math.floor(m / 60);
+  return (h ? h + ' h ' : '') + (m % 60) + ' min';
 }
 function showEnd(){
-  const e=document.getElementById('end'); e.classList.add('show');
-  clearEnd();
-  const won = STATE.mode==='link' ? !!STATE.answer
-    : STATE.mode==='grid' ? STATE.cells.filter(Boolean).length===9
-    : STATE.mode==='player' ? STATE.win
-    : STATE.solved.filter(Boolean).length===5;
-  const gridN = STATE.mode==='grid' ? STATE.cells.filter(Boolean).length : 0;
-  const grar = STATE.mode==='grid' ? ` · rarity ${gridRarity()} 🧠` : '';
-  recordPlay();                                              // finishing a daily counts toward the streak
-  const st = liveStreak(STREAK);
-  const endmsg = (STATE.mode==='player'
-    ? (won?`Solved in ${STATE.shown} clue${STATE.shown===1?'':'s'}! 🏆`:'Out of clues 😬')
-    : (won?'Solved! 🏆' : (STATE.mode==='grid'?`Grid done — ${gridN}/9`:'Out of guesses 😬')) + grar)
-    + (st>1?` · 🔥 ${st}-day streak`:'');
-  document.getElementById('endmsg').textContent = endmsg;
-  const rev=document.getElementById('reveal');
-  if(STATE.mode==='player'){
-    rev.innerHTML=`The player was <b>${STATE.puzzle.answer}</b>`; rev.style.display='block';
-  } else if(STATE.mode==='link' && !won){
-    const ans=validAnswers();
-    const more=ans.length>1?' &nbsp;·&nbsp; also '+ans.slice(1,4).join(', '):'';
-    rev.innerHTML=ans.length?`Linked by <b>${ans[0]}</b>${more}`:'';
-    rev.style.display='block';
-  } else { rev.style.display='none'; }
-  document.getElementById('sharetext').textContent=shareText();
-}
-
-// ---- suggestions (lightweight) ----
-let suggIdx=-1, suggItems=[];
-function updateSugg(v){
-  const q=norm(v); const box=document.getElementById('sugg');
-  if(q.length<2){hideSugg();return;}
-  const starts=[], contains=[];
-  for(const n of ALL_NAMES){
-    if(starts.length<8 && (n.nk.startsWith(q)||n.lk.startsWith(q))) starts.push(n.d);
-    else if(contains.length<8 && n.nk.includes(q)) contains.push(n.d);
+  recordPlay();
+  const win = isWin(), st = liveStreak(STREAK), next = nextMode(), nb = $('nextBtn');
+  $('endmsg').textContent = (STATE.mode === 'player' ? (win ? `Solved in ${plural(STATE.shown, 'clue')}! 🏆` : 'Out of clues 😬')
+    : (win ? 'Solved! 🏆' : 'Out of guesses 😬')) + (st > 1 ? ` · 🔥 ${st}-day streak` : '');
+  $('reveal').innerHTML = STATE.mode === 'player' ? `The player was <b>${STATE.puzzle.answer}</b>` : '';
+  $('sharetext').textContent = shareText();
+  nb.style.display = next ? '' : 'none';
+  if(next){
+    nb.textContent = (next === STATE.mode ? "Play today's " : 'Next: ') + MODES[next].tab + ' →';
+    nb.onclick = () => { track('next-' + next); openMode(next); };
   }
-  suggItems=starts.concat(contains.filter(x=>!starts.includes(x))).slice(0,8);
-  if(!suggItems.length){hideSugg();return;}
-  box.innerHTML=suggItems.map((s,i)=>`<div data-i="${i}">${s}</div>`).join('');
-  box.style.display='block'; suggIdx=-1;
-  box.querySelectorAll('div').forEach(d=>d.onclick=()=>submitGuess(suggItems[+d.dataset.i]));
-}
-function hideSugg(){document.getElementById('sugg').style.display='none';suggItems=[];suggIdx=-1;}
-
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1600);}
-
-function initModes(){
-  const q=new URLSearchParams(location.search);
-  const qMode=q.get('m');
-  const modes=MODES.filter(([v])=>v!=='player'||CLUES.length);   // hide Mystery player if clues didn't load
-  const valid=v=>modes.some(x=>x[0]===v);
-  const lastMode=localStorage.getItem('onze:lastMode');          // a removed mode (grid/link) must fall back
-  MODE=(valid(qMode)?qMode:null)||(valid(lastMode)?lastMode:null)||'squad';
-  const wrap=document.getElementById('modeToggle');
-  // A quiet dot on Career until it has been opened once — the mode is new and nothing else in the
-  // UI says so. It disappears for good on first open; no banner, no dismissal to hunt for.
-  const seenCareer = localStorage.getItem('onze:seenCareer');
-  wrap.innerHTML=modes.map(([v,l])=>`<button type="button" class="mbtn" data-mode="${v}">${l}`+
-    (v==='career' && !seenCareer ? '<span class="dot"></span>' : '')+`</button>`).join('')+
-    `<a class="mbtn" href="/nfl/" title="Onze NFL" style="text-decoration:none">🏈</a>`;   // sister game
-  wrap.querySelectorAll('.mbtn').forEach(b=>b.onclick=()=>{
-    if(b.dataset.mode===MODE) return;
-    MODE=b.dataset.mode; localStorage.setItem('onze:lastMode',MODE);
-    applyModeUI(); start(MODE,FIXED_LEAGUE,FIXED_DIFF);
-  });
-  applyModeUI();
-}
-function applyModeUI(){
-  document.querySelectorAll('#modeToggle .mbtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===MODE));
-  const sub={squad:'Name one player from each squad — that exact club, that exact season.',
-    player:'Guess the mystery player — a new clue with every wrong guess.',
-    career:'One career, eleven decisions. Everyone starts at the same club today.'}[MODE];
-  document.querySelector('.inputrow').style.display = MODE==='career' ? 'none' : '';
-  document.querySelector('.sub').textContent=sub;
-  document.getElementById('guess').placeholder=
-    MODE==='player'?'Name the mystery player…':'Type a player name and press Enter…';
+  $('allDone').textContent = next ? '' : 'All done for today. New puzzles in ' + untilMidnight() + '.';
 }
 
-function buildNameIndex(){
-  // Player identities are canonicalised in the build (tools/build-data.mjs): the same player's
-  // FIFA short form, Wikipedia full name and bare-surname variants are already merged onto one
-  // canonical name in the rosters, so here we just group appearances by display name.
-  const seen=new Set(); ALL_NAMES=[]; PLAYERS={};
-  for(const season of DATA.seasons){const r=DATA.rosters[season];
-    for(const cid in r){for(const pl of r[cid].p){
-      const e=PLAYERS[pl.d]||(PLAYERS[pl.d]={clubs:new Set(),keys:new Set()});
-      e.clubs.add(+cid); for(const k of pl.k) e.keys.add(k);
-      if(seen.has(pl.d))continue; seen.add(pl.d);
-      const nk=norm(pl.d), parts=nk.split(' '); ALL_NAMES.push({d:pl.d,nk,lk:parts[parts.length-1]||nk});}}}
-  ALL_NAMES.sort((a,b)=>a.d.localeCompare(b.d));
+// ── Suggestions ──────────────────────────────────────────────────────────────────────────────
+let suggIdx = -1, suggItems = [];
+function updateSugg(v){
+  const q = norm(v), box = $('sugg'), starts = [], contains = [];
+  if(q.length >= 2) for(const n of ALL_NAMES){
+    if(starts.length < 8 && (n.nk.startsWith(q) || n.lk.startsWith(q))) starts.push(n.d);
+    else if(contains.length < 8 && n.nk.includes(q)) contains.push(n.d);
+  }
+  suggItems = starts.concat(contains).slice(0, 8); suggIdx = -1;
+  box.replaceChildren(...suggItems.map(s => { const d = el(''); d.textContent = s; d.onclick = () => submitGuess(s); return d; }));
+  box.style.display = suggItems.length ? 'block' : 'none';
 }
+function hideSugg(){ $('sugg').style.display = 'none'; suggItems = []; suggIdx = -1; }
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 1600); }
 
-function start(mode, league, diff){
-  STATE=loadState(mode, league, diff);
+// ── Start ────────────────────────────────────────────────────────────────────────────────────
+// a tap on a mode always means today's puzzle, so it also leaves a challenge
+function openMode(mode){
+  CH = null; history.replaceState(null, '', location.pathname);
+  localStorage.setItem('onze:lastMode', mode); start(mode, DAY); window.scrollTo(0, 0);
+}
+async function start(mode, date){
+  MODE = mode; STATE = null; hideSugg();
+  for(const b of $('modeToggle').children) b.classList.toggle('active', b.dataset.mode === mode);
+  document.querySelector('.sub').textContent = MODES[mode].sub;
+  $('guess').value = ''; $('guess').placeholder = MODES[mode].ask; $('guess').disabled = true;
+  $('end').classList.remove('show'); $('challenge').style.display = 'none';
+  $('pips').replaceChildren(); $('left').textContent = '';
+  $('cells').replaceChildren(el('loading', 'Loading…'));
+  try{ await (mode === 'player' ? loadClues() : loadSquads()); }
+  catch(e){
+    if(MODE !== mode) return;
+    const box = el('loading', 'The puzzle did not load. '), b = document.createElement('button');
+    b.className = 'plain'; b.textContent = 'Try again'; b.onclick = () => start(mode, date);
+    box.append(b); $('cells').replaceChildren(box); return;
+  }
+  if(MODE !== mode) return;                  // switched away while it loaded
+  STATE = loadState(mode, date);
   render();
-  document.getElementById('guess').focus();
+  track(mode + '-open');
+  if(!STATE.done) $('guess').focus({ preventScroll:true });
+  // Mystery needs the big file only for the name suggestions, so it opens without waiting for it
+  if(mode === 'player') loadSquads().then(() => { if(MODE === mode) updateSugg($('guess').value); }).catch(() => {});
 }
 
-// Boot must not depend on DOMContentLoaded. A module with a TOP-LEVEL AWAIT (the versioned
-// game.js import above) finishes evaluating AFTER that event has already fired, so a listener
-// registered here would never run and the page would render nothing at all.
-const boot = async()=>{
-  const [sq, cl, cb, evs, kc] = await Promise.all([
-    fetch('data/squads.json?v='+DATA_V).then(r=>r.json()),
-    fetch('data/player-clues.json?v='+DATA_V).then(r=>r.json()).catch(()=>[]),   // mystery-player clues (optional)
-    fetch('data/clubs.json?v='+DATA_V).then(r=>r.json()).catch(()=>({clubs:[]})),   // career-mode club universe (96 KB)
-    fetch('data/career-events.json?v='+DATA_V).then(r=>r.json()).catch(()=>({events:[]})),  // career events
-    fetch('data/club-colours.json?v='+DATA_V).then(r=>r.json()).catch(()=>({colours:{}})),   // kit colours (29 KB)
-  ]);
-  DATA=sq; CLUES=cl||[]; CLUBS=(cb&&cb.clubs)||[]; EVENTS=(evs&&evs.events)||[];
-  CLUB_COLOURS=(kc&&kc.colours)||{};
-  applyFinalTheme();
-  try{ STREAK=JSON.parse(localStorage.getItem('onze:streak'))||STREAK; }catch(e){}
-  renderStreak();
-  buildNameIndex();
-  initModes();
-  const input=document.getElementById('guess');
-  input.addEventListener('input',e=>updateSugg(e.target.value));
-  input.addEventListener('keydown',e=>{
-    const box=document.getElementById('sugg');
-    if(box.style.display==='block'&&suggItems.length){
-      if(e.key==='ArrowDown'){e.preventDefault();suggIdx=(suggIdx+1)%suggItems.length;}
-      else if(e.key==='ArrowUp'){e.preventDefault();suggIdx=(suggIdx-1+suggItems.length)%suggItems.length;}
-      else if(e.key==='Enter'&&suggIdx>=0){e.preventDefault();submitGuess(suggItems[suggIdx]);return;}
-      box.querySelectorAll('div').forEach((d,i)=>d.classList.toggle('active',i===suggIdx));
-    }
-    if(e.key==='Enter'&&suggIdx<0){submitGuess(input.value);}
-    if(e.key==='Escape')hideSugg();
-  });
-  document.addEventListener('click',e=>{if(!e.target.closest('.inputrow'))hideSugg();});
-  const sb=document.getElementById('shareBtn'); sb.onclick=()=>shareResult();
-  if(MOBILE_SHARE) sb.textContent='Share result';   // native sheet in use (touch devices) — it's a share, not a copy
-  // Mobile browsers keep tabs alive for days without reloading. A tab left open across the UTC
-  // day boundary would keep showing YESTERDAY's puzzle (and yesterday's cached data pool) — one
-  // more way two players end up on different puzzles. Reload when the day has rolled over.
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='visible' && STATE && STATE.puzzle && STATE.puzzle.date && STATE.puzzle.date!==todayStr())
-      location.reload();
-  });
-  start(MODE, FIXED_LEAGUE, FIXED_DIFF);
-};
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-else boot();
+// Runs directly: the script sits at the end of the body, and a module with a top-level await would
+// miss DOMContentLoaded.
+try{ STREAK = JSON.parse(localStorage.getItem('onze:streak')) || STREAK; }catch(e){}
+renderStreak();
+for(const m in MODES){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'mbtn'; b.dataset.mode = m; b.textContent = MODES[m].tab;
+  b.onclick = () => { if(MODE !== m || CH) openMode(m); };
+  $('modeToggle').append(b);
+}
+const input = $('guess');
+input.addEventListener('input', () => updateSugg(input.value));
+input.addEventListener('keydown', e => {
+  if(suggItems.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){
+    e.preventDefault();
+    const n = suggItems.length;
+    suggIdx = e.key === 'ArrowDown' ? (suggIdx + 1) % n : (suggIdx <= 0 ? n : suggIdx) - 1;
+    [...$('sugg').children].forEach((d, i) => d.classList.toggle('active', i === suggIdx));
+  }
+  else if(e.key === 'Enter') submitGuess(suggIdx >= 0 ? suggItems[suggIdx] : input.value);
+  else if(e.key === 'Escape') hideSugg();
+});
+document.addEventListener('click', e => { if(!e.target.closest('.inputrow')) hideSugg(); });
+$('shareBtn').onclick = shareResult;
+if(MOBILE_SHARE) $('shareBtn').textContent = 'Share result';
+// Phones keep tabs alive for days. Without this a tab from yesterday keeps yesterday's puzzle.
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && todayStr() !== DAY) location.reload(); });
+
+const query = new URLSearchParams(location.search);
+CH = readChallenge(query.get('c'));
+// new or back: has this browser ever played or been counted here? One of the two per day, not both.
+if(!(localStorage.getItem('onze:counted') || '').includes(todayStr())) track(Object.keys(localStorage).some(k => k.startsWith('onze:') && k !== 'onze:nostats') ? 'visit-back' : 'visit-new');
+if(CH) track('challenge-open');
+const first = CH ? CH.mode : [query.get('m'), localStorage.getItem('onze:lastMode')].find(m => m in MODES) || 'squad';
+start(first, CH ? CH.date : DAY);
 </script>
 </body>
 </html>

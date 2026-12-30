@@ -1,0 +1,16 @@
+# The play counter at api.onzedaily.com. Deploy from this folder:  npx wrangler deploy
+# No secrets and no paid APIs. Only the custom domain is reachable: no workers.dev or preview address.
+name = "onze-stats"
+main = "stats.js"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "api.onzedaily.com", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

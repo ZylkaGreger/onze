@@ -70,19 +70,17 @@ def pageviews(titles):
 def main():
     want = int(next((a for a in sys.argv[1:] if a.isdigit()), "150"))
     dry = "--dry-run" in sys.argv
-    data = json.load(open(os.path.join(HERE, "..", "data", "squads.json"), encoding="utf-8"))
+    squads, cln, info = C.load_squads(os.path.join(HERE, ".."))
     pool_path = os.path.join(HERE, "..", "data", "player-clues.json")
     pool = json.load(open(pool_path, encoding="utf-8"))
     have_titles = {e["answer"] for e in pool}
     have_names = {e.get("ourName") for e in pool}
-    info = data.get("playerInfo", {})
-    cln = {i: c["name"] for i, c in enumerate(data["clubs"])}
     clubs_of, stints_of = {}, {}
-    for s in data["seasons"]:
-        for cid, r in data["rosters"][s].items():
-            for p in r["p"]:
-                clubs_of.setdefault(p["d"], set()).add(cln[int(cid)])
-                stints_of.setdefault(p["d"], set()).add((C.ckey(cln[int(cid)]), int(s[:4])))
+    for s, clubs in squads.items():
+        for cid, players in clubs.items():
+            for d in players:
+                clubs_of.setdefault(d, set()).add(cln[cid])
+                stints_of.setdefault(d, set()).add((C.ckey(cln[cid]), int(s[:4])))
 
     cands = [n for n in clubs_of if n not in have_names]
     base = {n: n.split(" (")[0].strip() for n in cands}           # "João Pedro (Chelsea)" -> "João Pedro"
